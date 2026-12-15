@@ -1,0 +1,37 @@
+@use '../variables' as *;
+@use '../mixins' as *;
+
+.nav {
+    display: flex;
+    justify-content: center;
+    gap: 6px;
+    padding: 8px 16px;
+    background: rgba($color-bg, 0.95);
+    border-top: 1px solid rgba($color-frame, 0.5);
+    flex-shrink: 0;
+}
+
+.item {
+    flex: 1;
+    max-width: 140px;
+    padding: 12px 8px;
+    @include ui-panel;
+    color: $color-text;
+    cursor: pointer;
+    font-family: $font-primary;
+    font-size: 0.95rem;
+    transition: all 0.2s;
+
+    &:hover {
+        border-color: $color-rust;
+        color: $color-orange;
+        background: rgba($color-rust, 0.1);
+    }
+
+    &.active {
+        border-color: $color-rust;
+        color: $color-orange;
+        background: rgba($color-rust, 0.15);
+        box-shadow: $shadow-rust-soft;
+    }
+}

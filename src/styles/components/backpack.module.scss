@@ -1,0 +1,288 @@
+@use '../variables' as *;
+@use '../mixins' as *;
+
+.content {
+    max-width: 600px;
+    width: 95%;
+}
+
+.title {
+    color: $color-orange;
+    font-size: 1.2rem;
+    margin: 0 0 8px;
+}
+
+.carry {
+    font-size: 0.9rem;
+    color: $color-text-dim;
+    margin-bottom: 12px;
+
+    strong {
+        color: $color-orange;
+    }
+
+    .over {
+        color: $color-danger-light;
+        font-weight: 600;
+    }
+}
+
+.tabs {
+    display: flex;
+    gap: 4px;
+    margin-bottom: 12px;
+}
+
+.tab {
+    @include ui-panel;
+    padding: 8px 16px;
+    color: $color-text;
+    font-size: 0.9rem;
+    cursor: pointer;
+    transition: all 0.2s;
+
+    &:hover:not(.activeTab) {
+        border-color: $color-rust;
+        color: $color-orange;
+    }
+}
+
+.activeTab {
+    border-color: $color-rust;
+    color: $color-orange;
+    background: rgba($color-rust, 0.12);
+}
+
+.filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-bottom: 12px;
+}
+
+.filter {
+    @include ui-panel;
+    padding: 6px 10px;
+    color: $color-text;
+    font-size: 0.78rem;
+    cursor: pointer;
+    transition: all 0.2s;
+
+    &:hover {
+        border-color: $color-rust;
+        color: $color-orange;
+    }
+}
+
+.active {
+    border-color: $color-rust;
+    color: $color-orange;
+    background: rgba($color-rust, 0.12);
+}
+
+.items {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    max-height: 60vh;
+    overflow-y: auto;
+}
+
+.item {
+    @include ui-panel;
+    padding: 10px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+}
+
+.itemIcon {
+    flex-shrink: 0;
+    width: 40px;
+    height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba($color-bg-alt-2, 0.6);
+    border: 1px solid rgba($color-frame, 0.4);
+    border-radius: $border-radius-md;
+    overflow: hidden;
+}
+
+.itemIconImg {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+.itemInfo {
+    flex: 1;
+    min-width: 0;
+}
+
+.itemName {
+    display: block;
+    color: $color-dark-rust;
+    font-weight: 600;
+    font-size: 0.9rem;
+    margin-bottom: 2px;
+}
+
+.itemNameClickable {
+    display: inline-block;
+    color: $color-dark-rust;
+    font-weight: 600;
+    font-size: 0.9rem;
+    margin-bottom: 2px;
+    cursor: pointer;
+    transition: color 0.2s;
+
+    &:hover {
+        color: $color-orange;
+        text-decoration: underline;
+    }
+}
+
+.itemDesc {
+    display: block;
+    color: $color-text-dim;
+    font-size: 0.78rem;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.itemQty {
+    display: block;
+    color: $color-rust;
+    font-size: 0.75rem;
+    margin-top: 2px;
+}
+
+.itemActions {
+    flex-shrink: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    align-items: flex-end;
+}
+
+.btn {
+    @include ui-panel;
+    padding: 6px 12px;
+    color: $color-text;
+    cursor: pointer;
+    font-size: 0.8rem;
+    transition: all 0.2s;
+    white-space: nowrap;
+
+    &:hover:not(:disabled) {
+        border-color: $color-rust;
+        color: $color-orange;
+    }
+
+    &:disabled {
+        opacity: 0.5;
+        cursor: not-allowed;
+    }
+}
+
+.empty {
+    color: $color-text-dim;
+    font-size: 0.82rem;
+}
+
+.card {
+    margin-top: 16px;
+    padding: 12px;
+    @include ui-panel;
+}
+
+.cardTitle {
+    color: $color-orange;
+    font-size: 1rem;
+    font-weight: 600;
+    margin-bottom: 4px;
+}
+
+.cardDesc {
+    color: $color-text-dim;
+    font-size: 0.85rem;
+    margin-bottom: 8px;
+}
+
+.cardProps {
+    list-style: none;
+    padding: 0;
+    margin: 0 0 12px;
+    color: $color-text;
+    font-size: 0.82rem;
+
+    li {
+        padding: 2px 0;
+    }
+}
+
+.closeBtn {
+    @include ui-panel;
+    padding: 6px 16px;
+    color: $color-text;
+    cursor: pointer;
+    font-size: 0.8rem;
+    transition: all 0.2s;
+
+    &:hover {
+        border-color: $color-rust;
+        color: $color-orange;
+    }
+}
+
+// === In-place expanded item view ===
+.itemExpanded {
+    @include ui-panel;
+    padding: 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    animation: fadeIn 0.2s ease-out;
+}
+
+.expandedHeader {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+}
+
+.expandedTitleInfo {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    flex: 1;
+    min-width: 0;
+}
+
+.expandedTitle {
+    font-size: 1rem;
+    color: $color-orange;
+}
+
+.expandedDesc {
+    color: $color-text;
+    font-size: 0.85rem;
+    line-height: 1.5;
+}
+
+.expandedDetails {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    color: $color-text;
+    font-size: 0.82rem;
+
+    li {
+        padding: 2px 0;
+        border-bottom: 1px solid rgba($color-frame, 0.3);
+    }
+}

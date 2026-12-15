@@ -1,0 +1,85 @@
+@use '../variables' as *;
+@use '../mixins' as *;
+
+.loginFrame {
+    @include framed-panel;
+    max-width: $max-width;
+    margin: 0 auto;
+    padding: 20px;
+    position: relative;
+    z-index: $z-content;
+
+    @include mobile {
+        margin: 0 auto;
+        padding: 18px 16px;
+    }
+}
+
+.loginInner {
+    max-width: $max-width-form;
+    margin: 0 auto;
+}
+
+.formTitle {
+    text-align: center;
+    color: $color-orange;
+    font-size: 1.35rem;
+    margin-bottom: 20px;
+    font-weight: bold;
+}
+
+.input {
+    @include input-base;
+}
+
+.forgot {
+    display: block;
+    text-align: right;
+    color: rgba($color-orange, 0.7);
+    margin: 8px 0 20px;
+    font-size: 0.9rem;
+    background: none;
+    border: none;
+    padding: 0;
+    cursor: pointer;
+    font-family: inherit;
+
+    &:hover {
+        color: white;
+    }
+}
+
+.btnPrimary {
+    @include btn-primary;
+
+    &.loading {
+        opacity: 0.7;
+        cursor: wait;
+        animation: pulse 1.2s ease-in-out infinite;
+    }
+}
+
+@keyframes pulse {
+    0%, 100% {
+        opacity: 0.7;
+    }
+    50% {
+        opacity: 0.4;
+    }
+}
+
+.btnSecondary {
+    @include btn-secondary;
+}
+
+.online {
+    text-align: center;
+    margin-top: 16px;
+    color: $color-text-dim;
+    font-size: 0.95rem;
+
+    .count {
+        color: $color-orange;
+        font-weight: bold;
+    }
+}

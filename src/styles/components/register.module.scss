@@ -1,0 +1,73 @@
+@use '../variables' as *;
+@use '../mixins' as *;
+
+.content {
+    max-width: $max-width-register;
+    margin: 60px auto;
+    padding: 56px 24px 30px;
+
+    @include mobile {
+        margin: 30px auto;
+        padding: 52px 16px 20px;
+    }
+}
+
+.title {
+    text-align: center;
+    color: $color-orange;
+    margin-bottom: 24px;
+    font-size: 1.55rem;
+}
+
+.input {
+    @include input-base;
+}
+
+.submitBtn {
+    @include btn-primary;
+}
+
+.birthRow {
+    display: flex;
+    gap: 8px;
+    margin: 12px 0;
+
+    select {
+        @extend .input;
+        flex: 1;
+        appearance: none;
+        cursor: pointer;
+        background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%23ff8c00'%3e%3cpath d='M7 10l5 5 5-5z'/%3e%3c/svg%3e");
+        background-repeat: no-repeat;
+        background-position: right 10px center;
+        background-size: 20px;
+        padding-right: 35px;
+    }
+}
+
+.agreeLabel {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 18px 0 24px;
+    font-size: 0.95rem;
+    color: $color-text-light;
+    cursor: pointer;
+
+    input[type="checkbox"] {
+        accent-color: $color-rust;
+        width: 18px;
+        height: 18px;
+        cursor: pointer;
+    }
+
+    a {
+        color: $color-orange;
+        text-decoration: underline;
+
+        &:hover {
+            color: white;
+            text-decoration: none;
+        }
+    }
+}

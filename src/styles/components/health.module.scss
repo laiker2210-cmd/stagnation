@@ -1,0 +1,87 @@
+@use '../variables' as *;
+@use '../mixins' as *;
+
+.content {
+    max-width: 460px;
+}
+
+.title {
+    text-align: center;
+    color: $color-orange;
+    margin-bottom: 16px;
+    font-size: 1.4rem;
+}
+
+.items {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-bottom: 16px;
+}
+
+.item {
+    display: grid;
+    grid-template-columns: 110px 1fr 90px;
+    align-items: center;
+    gap: 10px;
+}
+
+// Переопределение VitalBar для модального окна.
+.item {
+    .bar {
+        display: contents;
+    }
+    .label {
+        font-size: 0.9rem;
+        color: $color-text;
+        white-space: nowrap;
+    }
+    .track {
+        height: 12px;
+        background: $color-bg-alt-2;
+        border-radius: 6px;
+        overflow: hidden;
+    }
+    .fill {
+        height: 100%;
+        border-radius: 6px;
+        transition: width 0.3s ease;
+    }
+    .value {
+        color: $color-text-dim;
+        font-size: 0.85rem;
+        text-align: right;
+        font-variant-numeric: tabular-nums;
+    }
+}
+
+.label {
+    color: $color-text;
+    font-size: 0.9rem;
+}
+
+.track {
+    height: 12px;
+    background: $color-bg-alt-2;
+    border-radius: 6px;
+    overflow: hidden;
+}
+
+.fill {
+    height: 100%;
+    border-radius: 6px;
+    transition: width 0.3s ease;
+}
+
+.value {
+    color: $color-text-dim;
+    font-size: 0.85rem;
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+}
+
+.note {
+    color: $color-text-dim;
+    font-size: 0.82rem;
+    line-height: 1.5;
+}

@@ -1,0 +1,41 @@
+@use '../variables' as *;
+@use '../mixins' as *;
+
+// Каркас игрового экрана: фиксированная высота 100dvh без вертикального скролла.
+.game {
+    position: relative;
+    z-index: $z-content;
+    min-height: 100dvh;
+    display: flex;
+    flex-direction: column;
+    background: radial-gradient(ellipse at 50% 30%, rgba($color-rust, 0.12), transparent 60%);
+    overflow: hidden;
+}
+
+.body {
+    flex: 1;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    padding: 12px 16px;
+    overflow: hidden;
+}
+
+.placeholder {
+    @include ui-panel;
+    padding: 24px;
+    text-align: center;
+    color: $color-text;
+
+    h2 {
+        color: $color-orange;
+        margin-bottom: 8px;
+    }
+
+    p {
+        color: $color-text-dim;
+    }
+}

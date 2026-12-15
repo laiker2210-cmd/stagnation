@@ -1,0 +1,36 @@
+@use '../variables' as *;
+@use '../mixins' as *;
+
+.bar {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    min-width: 0;
+}
+
+.label {
+    font-size: 0.7rem;
+    color: $color-text-dim;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.track {
+    height: 8px;
+    background: $color-bg-alt-2;
+    border-radius: 4px;
+    overflow: hidden;
+}
+
+.fill {
+    height: 100%;
+    background: linear-gradient(90deg, $color-dark-rust, $color-rust);
+    border-radius: 4px;
+    transition: width 0.3s ease;
+}
+
+.value {
+    font-size: 0.7rem;
+    color: $color-text;
+}

@@ -1,0 +1,171 @@
+@use '../variables' as *;
+@use '../mixins' as *;
+
+.content {
+    max-width: 560px;
+}
+
+.title {
+    text-align: center;
+    color: $color-orange;
+    margin-bottom: 8px;
+    font-size: 1.4rem;
+}
+
+.counter {
+    text-align: center;
+    color: $color-text;
+    margin-bottom: 6px;
+    font-size: 0.95rem;
+
+    strong {
+        color: $color-rust;
+        font-size: 1.1rem;
+    }
+}
+
+.purchaseInfo {
+    text-align: center;
+    color: $color-text-dim;
+    font-size: 0.85rem;
+    margin: 0 0 12px;
+}
+
+.presets {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    justify-content: center;
+    margin-bottom: 14px;
+}
+
+.preset {
+    padding: 6px 12px;
+    background: $color-bg-alt-2;
+    border: 1px solid rgba($color-frame, 0.5);
+    border-radius: $border-radius-md;
+    color: $color-text-dim;
+    cursor: pointer;
+    font-family: $font-primary;
+    font-size: 0.85rem;
+    transition: all 0.2s;
+
+    &:hover {
+        border-color: $color-rust;
+        color: $color-orange;
+    }
+}
+
+.stats {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-bottom: 16px;
+    max-height: 38vh;
+    overflow-y: auto;
+    padding-right: 4px;
+}
+
+.stat {
+    padding: 10px 12px;
+    background: $color-bg-alt;
+    border: 1px solid rgba($color-frame, 0.4);
+    border-radius: $border-radius-md;
+}
+
+.statHead {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+}
+
+.statName {
+    color: $color-orange;
+    font-weight: bold;
+}
+
+.controls {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.btn {
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    border: 1px solid $color-frame;
+    background: $color-bg-alt-2;
+    color: $color-text;
+    cursor: pointer;
+    font-size: 1.1rem;
+    line-height: 1;
+    transition: all 0.2s;
+
+    &:hover:not(:disabled) {
+        border-color: $color-rust;
+        color: $color-orange;
+    }
+
+    &:disabled {
+        opacity: 0.35;
+        cursor: not-allowed;
+    }
+}
+
+.statValue {
+    min-width: 24px;
+    text-align: center;
+    color: $color-rust;
+    font-weight: bold;
+    font-size: 1.1rem;
+}
+
+.statDesc {
+    margin-top: 6px;
+    color: $color-text-dim;
+    font-size: 0.8rem;
+    line-height: 1.4;
+}
+
+.message {
+    text-align: center;
+    color: #7ac74f;
+    margin: 0 0 10px;
+    font-size: 0.9rem;
+}
+
+.actions {
+    display: flex;
+    gap: 8px;
+}
+
+.action {
+    @include btn-secondary;
+    flex: 1;
+    font-size: 0.95rem;
+    padding: 12px;
+}
+
+.buy {
+    @include btn-primary;
+    font-size: 0.95rem;
+    padding: 12px;
+    margin-top: 8px;
+
+    &:disabled,
+    &:disabled:hover {
+        opacity: 0.45;
+        cursor: not-allowed;
+        transform: none;
+        filter: none;
+    }
+}
+
+.hint {
+    text-align: center;
+    color: #e05252;
+    font-size: 0.8rem;
+    margin-top: 6px;
+}

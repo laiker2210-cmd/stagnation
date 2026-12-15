@@ -1,0 +1,30 @@
+@use '../variables' as *;
+
+.topLinks {
+    padding: 14px 16px;
+    text-align: center;
+    background: rgba($color-bg, 0.85);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid rgba($color-frame, 0.5);
+    font-size: clamp(0.95rem, 3.8vw, 1.05rem);
+
+    .link {
+        background: transparent;
+        border: none;
+        padding: 0;
+        margin: 0 12px;
+        cursor: pointer;
+        font: inherit;
+        color: $color-orange;
+        transition: color 0.2s;
+
+        &:hover {
+            color: white;
+        }
+    }
+
+    .separator {
+        color: $color-text-muted;
+        user-select: none;
+    }
+}

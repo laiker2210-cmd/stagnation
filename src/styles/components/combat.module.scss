@@ -1,0 +1,415 @@
+@use '../variables' as *;
+@use '../mixins' as *;
+
+.content {
+    max-width: 700px;
+    width: 95%;
+    max-height: 90vh;
+    overflow-y: auto;
+}
+
+.topSection {
+    margin-bottom: 12px;
+}
+
+.character {
+    display: flex;
+    gap: 12px;
+    @include ui-panel;
+    padding: 12px;
+}
+
+.avatar {
+    flex-shrink: 0;
+    width: 60px;
+    height: 80px;
+    background: $color-bg-alt-2;
+    border: 1px solid $color-rust;
+    border-radius: 4px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+}
+
+.avatarImg {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.avatarPlaceholder {
+    font-size: 2rem;
+}
+
+.charStats {
+    flex: 1;
+    min-width: 0;
+}
+
+.charName {
+    font-weight: 600;
+    font-size: 1rem;
+    color: $color-dark-rust;
+    margin-bottom: 4px;
+}
+
+.charHp {
+    font-size: 0.85rem;
+    color: $color-text-dim;
+    margin-bottom: 8px;
+}
+
+.weapons {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    margin-bottom: 8px;
+}
+
+.weaponSlot {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+    font-size: 0.78rem;
+    color: $color-text;
+    flex-wrap: wrap;
+    padding: 4px 0;
+    border-bottom: 1px solid $color-bg-alt-2;
+}
+
+.weaponInfo {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex: 1;
+    min-width: 0;
+}
+
+.weaponActions {
+    display: flex;
+    gap: 4px;
+    flex-shrink: 0;
+}
+
+.weaponLabel {
+    color: $color-text-dim;
+    font-weight: 600;
+}
+
+.weaponName {
+    color: $color-dark-rust;
+}
+
+.weaponAmmo {
+    color: $color-orange;
+    font-weight: 600;
+}
+
+.weaponAmmoPacks {
+    color: $color-text-dim;
+    font-size: 0.7rem;
+    margin-left: 4px;
+}
+
+.reloadBtn {
+    @include ui-panel;
+    padding: 2px 8px;
+    color: $color-text;
+    cursor: pointer;
+    font-size: 0.7rem;
+    transition: all 0.2s;
+
+    &:hover {
+        border-color: $color-rust;
+        color: $color-orange;
+    }
+}
+
+.attackBtn {
+    @include ui-panel;
+    padding: 4px 10px;
+    color: $color-text;
+    cursor: pointer;
+    font-size: 0.75rem;
+    font-weight: 600;
+    transition: all 0.15s ease;
+    white-space: nowrap;
+    background: $color-bg-alt;
+    border-color: $color-rust;
+    min-height: 28px;
+    min-width: 36px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    &:hover:not(:disabled) {
+        background: $color-bg-alt;
+        border-color: $color-rust;
+        color: $color-text;
+    }
+
+    &:disabled {
+        background: rgba(30, 30, 30, 0.85);
+        border-color: rgba(80, 80, 80, 0.4);
+        color: rgba(180, 180, 180, 0.35);
+        cursor: not-allowed;
+    }
+
+    &.cooldown {
+        background: rgba(20, 20, 20, 0.9);
+        border-color: rgba(60, 60, 60, 0.5);
+        color: rgba(180, 180, 180, 0.5);
+    }
+}
+
+.armorInfo {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 0.78rem;
+    color: $color-text;
+    padding-top: 6px;
+    border-top: 1px solid $color-bg-alt-2;
+}
+
+.armorLabel {
+    color: $color-text-dim;
+    font-weight: 600;
+}
+
+.armorName {
+    color: $color-dark-rust;
+}
+
+.armorCondition {
+    color: $color-orange;
+    margin-left: auto;
+}
+
+.bottomSection {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin-bottom: 12px;
+}
+
+.panelTitle {
+    color: $color-orange;
+    font-size: 0.85rem;
+    margin: 0 0 8px;
+    font-weight: 600;
+}
+
+.mutantPanel,
+.weaponPanel {
+    @include ui-panel;
+    padding: 10px;
+}
+
+.mutantDisplay {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+}
+
+.mutantAvatar {
+    flex-shrink: 0;
+    width: 50px;
+    height: 50px;
+    background: rgba($color-danger, 0.1);
+    border: 1px solid rgba($color-danger, 0.3);
+    border-radius: 4px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.mutantIconLarge {
+    font-size: 2rem;
+}
+
+.mutantDetails {
+    flex: 1;
+    min-width: 0;
+}
+
+.mutantNameLarge {
+    font-weight: 600;
+    font-size: 0.9rem;
+    color: $color-dark-rust;
+    margin-bottom: 4px;
+}
+
+.mutantHpBar {
+    width: 100%;
+    height: 6px;
+    background: $color-bg-alt-2;
+    margin-bottom: 4px;
+    border-radius: 3px;
+    overflow: hidden;
+}
+
+.mutantHpFill {
+    height: 100%;
+    background: $color-danger;
+    transition: width 0.3s ease;
+}
+
+.mutantStatsRow {
+    display: flex;
+    gap: 8px;
+    font-size: 0.75rem;
+    color: $color-text-dim;
+}
+
+.quickWeapons {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.quickWeaponBtn {
+    @include ui-panel;
+    padding: 8px;
+    color: $color-text;
+    cursor: pointer;
+    font-size: 0.8rem;
+    transition: all 0.15s ease;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    text-align: left;
+    background: $color-bg-alt;
+    min-height: 40px;
+    position: relative;
+    padding-bottom: 4px;
+    overflow: hidden;
+
+    &:hover:not(:disabled) {
+        background: $color-bg-alt;
+        border-color: $color-rust;
+        color: $color-text;
+    }
+
+    &:disabled {
+        background: rgba(30, 30, 30, 0.85);
+        border-color: rgba(80, 80, 80, 0.4);
+        color: rgba(180, 180, 180, 0.35);
+        cursor: not-allowed;
+    }
+
+    &.cooldown {
+        background: rgba(20, 20, 20, 0.9);
+        border-color: rgba(60, 60, 60, 0.5);
+        color: rgba(180, 180, 180, 0.5);
+    }
+}
+
+.quickWeaponIcon {
+    font-size: 1.2rem;
+}
+
+.quickWeaponName {
+    flex: 1;
+}
+
+.quickCooldown {
+    font-size: 0.75rem;
+    color: $color-orange;
+    font-weight: 600;
+    min-width: 28px;
+    text-align: right;
+}
+
+.cooldownBar {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 3px;
+    background: $color-rust;
+    border-radius: 0 0 4px 4px;
+    transition: width 100ms linear;
+}
+
+.actions {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 12px;
+}
+
+.btn {
+    @include ui-panel;
+    padding: 8px 16px;
+    color: $color-text;
+    cursor: pointer;
+    font-size: 0.9rem;
+    transition: all 0.2s;
+    flex: 1;
+
+    &:hover:not(:disabled) {
+        border-color: $color-rust;
+        color: $color-orange;
+    }
+
+    &:disabled {
+        opacity: 0.5;
+        cursor: not-allowed;
+    }
+}
+
+.victory {
+    text-align: center;
+    padding: 16px;
+    @include ui-panel;
+    margin-bottom: 12px;
+}
+
+.victoryTitle {
+    color: $color-orange;
+    font-size: 1.3rem;
+    margin: 0 0 8px;
+}
+
+.defeat {
+    text-align: center;
+    padding: 16px;
+    @include ui-panel;
+    margin-bottom: 12px;
+    background: rgba($color-danger, 0.05);
+    border-color: rgba($color-danger, 0.3);
+}
+
+.defeatTitle {
+    color: $color-danger;
+    font-size: 1.3rem;
+    margin: 0 0 8px;
+}
+
+.log {
+    max-height: 150px;
+    overflow-y: auto;
+    @include ui-panel;
+    padding: 10px;
+}
+
+.logTitle {
+    color: $color-orange;
+    font-size: 0.85rem;
+    margin: 0 0 8px;
+}
+
+.log ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.log li {
+    font-size: 0.78rem;
+    color: $color-text-dim;
+    padding: 2px 0;
+    border-bottom: 1px solid $color-bg-alt-2;
+}

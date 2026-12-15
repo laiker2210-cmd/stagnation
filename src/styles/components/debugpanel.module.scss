@@ -1,0 +1,200 @@
+@use '../variables' as *;
+@use '../mixins' as *;
+
+.debug {
+    position: fixed;
+    top: 64px;
+    right: 12px;
+    bottom: 64px;
+    width: 340px;
+    max-width: 90vw;
+    z-index: 9000;
+    background: rgba($color-bg, 0.93);
+    border: 1px solid rgba($color-rust, 0.6);
+    border-radius: $border-radius-md;
+    padding: 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    overflow-y: auto;
+    font-family: ui-monospace, 'Cascadia Code', Consolas, monospace;
+    font-size: 0.75rem;
+    color: $color-text;
+    box-shadow: $shadow-rust-soft;
+
+    &.collapsed {
+        bottom: auto;
+        overflow: hidden;
+    }
+
+    @include mobile {
+        width: min(340px, 100vw - 24px);
+        right: 8px;
+        left: 8px;
+        top: auto;
+        bottom: 64px;
+        max-height: 45vh;
+
+        &.collapsed {
+            max-height: none;
+        }
+    }
+}
+
+.head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    font-family: $font-display;
+    color: $color-orange;
+    font-size: 0.8rem;
+    letter-spacing: 0.04em;
+    border-bottom: 1px solid rgba($color-frame, 0.5);
+    padding-bottom: 6px;
+}
+
+.headTitle {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.toggle {
+    flex-shrink: 0;
+    width: 26px;
+    height: 26px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid rgba($color-rust, 0.6);
+    border-radius: $border-radius-md;
+    background: rgba($color-bg-alt-2, 0.6);
+    color: $color-orange;
+    font-size: 1rem;
+    line-height: 1;
+    cursor: pointer;
+    padding: 0;
+    transition: border-color 0.2s, color 0.2s;
+
+    &:hover {
+        border-color: $color-rust;
+        color: $color-orange;
+        box-shadow: $shadow-rust-soft;
+    }
+}
+
+.body {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.block {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+}
+
+.title {
+    margin: 0;
+    font-size: 0.7rem;
+    color: $color-rust;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+}
+
+.row {
+    display: flex;
+    justify-content: space-between;
+    gap: 8px;
+    border-bottom: 1px dotted rgba($color-frame, 0.4);
+    padding: 1px 0;
+}
+
+.name {
+    color: $color-text-dim;
+}
+
+.val {
+    color: $color-orange;
+    font-variant-numeric: tabular-nums;
+}
+
+.logFilters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+    margin-bottom: 6px;
+}
+
+.filterBtn {
+    padding: 3px 8px;
+    font-size: 0.65rem;
+    border: 1px solid rgba($color-frame, 0.5);
+    border-radius: $border-radius-md;
+    background: rgba($color-bg-alt-2, 0.6);
+    color: $color-text-dim;
+    cursor: pointer;
+    transition: all 0.2s;
+
+    &:hover {
+        border-color: $color-rust;
+        color: $color-orange;
+    }
+
+    &.active {
+        border-color: $color-rust;
+        color: $color-orange;
+        background: rgba($color-rust, 0.15);
+    }
+}
+
+.searchInput {
+    flex: 1;
+    min-width: 80px;
+    padding: 3px 8px;
+    font-size: 0.65rem;
+    border: 1px solid rgba($color-frame, 0.5);
+    border-radius: $border-radius-md;
+    background: rgba($color-bg-alt-2, 0.6);
+    color: $color-text;
+    font-family: inherit;
+
+    &::placeholder {
+        color: $color-text-dim;
+    }
+
+    &:focus {
+        outline: none;
+        border-color: $color-rust;
+    }
+}
+
+.log {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    max-height: 220px;
+    overflow-y: auto;
+}
+
+.logItem {
+    display: flex;
+    flex-direction: column;
+    gap: 1px;
+    border-left: 2px solid rgba($color-rust, 0.5);
+    padding-left: 6px;
+}
+
+.logTime {
+    color: $color-text-dim;
+    font-size: 0.65rem;
+}
+
+.logMsg {
+    color: $color-text;
+}

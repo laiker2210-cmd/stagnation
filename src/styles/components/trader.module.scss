@@ -1,0 +1,203 @@
+@use '../variables' as *;
+@use '../mixins' as *;
+
+.content {
+    max-width: 600px;
+    width: 95%;
+}
+
+.title {
+    color: $color-orange;
+    font-size: 1.2rem;
+    margin: 0 0 12px;
+}
+
+.balance {
+    font-size: 0.9rem;
+    color: $color-text-dim;
+    margin-bottom: 12px;
+
+    strong {
+        color: $color-orange;
+    }
+}
+
+.tabs {
+    display: flex;
+    gap: 4px;
+    margin-bottom: 12px;
+}
+
+.tab {
+    @include ui-panel;
+    padding: 8px 16px;
+    color: $color-text;
+    font-size: 0.9rem;
+    cursor: pointer;
+    transition: all 0.2s;
+
+    &:hover:not(.activeTab) {
+        border-color: $color-rust;
+        color: $color-orange;
+    }
+}
+
+.activeTab {
+    border-color: $color-rust;
+    color: $color-orange;
+    background: rgba($color-rust, 0.12);
+}
+
+.items {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    max-height: 60vh;
+    overflow-y: auto;
+}
+
+.item {
+    @include ui-panel;
+    padding: 10px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    overflow: hidden;
+
+    &.expanded {
+        border-color: $color-rust;
+    }
+}
+
+.itemInfo {
+    flex: 1;
+    min-width: 0;
+}
+
+.itemName {
+    display: block;
+    color: $color-dark-rust;
+    font-weight: 600;
+    font-size: 0.9rem;
+    margin-bottom: 2px;
+}
+
+.itemDesc {
+    display: block;
+    color: $color-text-dim;
+    font-size: 0.78rem;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.itemQty {
+    display: block;
+    color: $color-rust;
+    font-size: 0.75rem;
+    margin-top: 2px;
+}
+
+.itemActions {
+    flex-shrink: 0;
+    position: relative;
+    display: grid;
+    grid-template-areas: 'action';
+    grid-template-columns: 1fr;
+    grid-template-rows: 1fr;
+}
+
+.actionWrapper {
+    grid-area: action;
+    display: grid;
+    grid-template-areas: 'btn qty';
+    grid-template-columns: 1fr;
+    grid-template-rows: 1fr;
+    align-items: center;
+    justify-items: end;
+    position: relative;
+    overflow: hidden;
+}
+
+// Кнопка и список занимают одно пространство — заменяют друг друга
+.btn,
+.qtyList {
+    grid-area: action;
+}
+
+.btn {
+    @include ui-panel;
+    padding: 6px 12px;
+    color: $color-text;
+    cursor: pointer;
+    font-size: 0.8rem;
+    transition: all 0.2s;
+    white-space: nowrap;
+    width: 100%;
+
+    &:hover:not(:disabled) {
+        border-color: $color-rust;
+        color: $color-orange;
+    }
+
+    &:disabled {
+        opacity: 0.5;
+        cursor: not-allowed;
+    }
+
+    &.hidden {
+        display: none;
+    }
+}
+
+// Выпадающий список количества — заменяет кнопку по высоте и ширине
+.qtyList {
+    display: none;
+    align-items: center;
+    gap: 2px;
+    background: $color-bg-alt;
+    border: 1px solid $color-rust;
+    padding: 4px;
+    z-index: 100;
+    width: 100%;
+
+    &.visible {
+        display: flex;
+    }
+}
+
+.qtyBtn {
+    @include ui-panel;
+    padding: 4px 10px;
+    color: $color-text;
+    cursor: pointer;
+    font-size: 0.78rem;
+    transition: all 0.15s;
+    white-space: nowrap;
+    flex: 1;
+    text-align: center;
+
+    &:hover {
+        border-color: $color-rust;
+        color: $color-orange;
+        background: rgba($color-rust, 0.08);
+    }
+
+    &:disabled {
+        opacity: 0.4;
+        cursor: not-allowed;
+    }
+
+    &.selected {
+        border-color: $color-rust;
+        color: $color-orange;
+        background: rgba($color-rust, 0.15);
+        font-weight: 600;
+    }
+}
+
+.allBtn {
+    font-weight: 600;
+    color: $color-orange;
+}

@@ -1,0 +1,193 @@
+@use '../variables' as *;
+@use '../mixins' as *;
+@use '../animations' as *;
+
+.modal {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.93);
+    z-index: $z-modal;
+    overflow-y: auto;
+    padding: 20px 0;
+    backdrop-filter: blur(4px);
+}
+
+.content {
+    @include framed-panel;
+    max-width: $max-width;
+    width: 92%;
+    margin: 40px auto;
+    padding: 56px 24px 24px;
+    position: relative;
+    box-shadow: $shadow-modal;
+    animation: modal-fade-in 0.3s ease-out;
+
+    @include mobile {
+        margin: 20px auto;
+        width: 96%;
+        padding: 52px 16px 16px;
+    }
+
+    @include desktop {
+        margin: 80px auto;
+    }
+}
+
+.back {
+    position: absolute;
+    top: 12px;
+    right: 60px;
+    width: 36px;
+    height: 36px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.4rem;
+    line-height: 1;
+    color: #999;
+    cursor: pointer;
+    transition: color 0.2s, background 0.2s;
+    background: rgba($color-bg-alt-2, 0.6);
+    border: none;
+    border-radius: 50%;
+    padding: 0;
+
+    &:hover {
+        color: $color-rust;
+        background: rgba($color-rust, 0.15);
+    }
+}
+
+.close {
+    position: absolute;
+    top: 12px;
+    right: 16px;
+    width: 36px;
+    height: 36px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.6rem;
+    line-height: 1;
+    color: #999;
+    cursor: pointer;
+    transition: color 0.2s, background 0.2s;
+    background: rgba($color-bg-alt-2, 0.6);
+    border: none;
+    border-radius: 50%;
+    padding: 0;
+
+    &:hover {
+        color: $color-rust;
+        background: rgba($color-rust, 0.15);
+    }
+}
+
+// === ЕДИНЫЙ СТАНДАРТ РАЗМЕРОВ МОДАЛЬНЫХ ОКОН ===
+.modal-standard {
+    max-width: 720px;
+    max-height: 85vh;
+    overflow-y: auto;
+    overflow-x: hidden;
+    padding: 48px 20px 20px;
+    margin: 20px auto;
+
+    @include mobile {
+        max-width: 96%;
+        max-height: 90vh;
+        padding: 44px 14px 14px;
+        margin: 10px auto;
+    }
+
+    @include desktop {
+        max-width: 720px;
+        margin: 40px auto;
+    }
+}
+
+.tabs {
+    display: flex;
+    background: $color-bg-alt-2;
+    border-radius: $border-radius-md;
+    overflow: hidden;
+    margin-bottom: 20px;
+}
+
+.tab {
+    flex: 1;
+    padding: 14px;
+    text-align: center;
+    cursor: pointer;
+    font-size: 1.05rem;
+    background: transparent;
+    border: none;
+    color: $color-text;
+    font-family: $font-primary;
+    transition: all 0.2s;
+
+    &:hover:not(.active) {
+        background: rgba($color-rust, 0.15);
+    }
+
+    &.active {
+        background: $color-rust;
+        color: #000;
+        font-weight: bold;
+    }
+
+    @include mobile {
+        padding: 10px 6px;
+        font-size: 0.9rem;
+    }
+}
+
+.body {
+    max-height: 65vh;
+    overflow-y: auto;
+    padding-right: 8px;
+    color: $color-text;
+    line-height: 1.6;
+
+    h2 {
+        color: $color-rust;
+        font-size: 1.5rem;
+        margin: 20px 0 12px;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        border-left: 4px solid $color-orange;
+        padding-left: 12px;
+
+        &:first-child {
+            margin-top: 0;
+        }
+    }
+
+    h3 {
+        color: $color-orange;
+        font-size: 1.2rem;
+        margin: 18px 0 10px;
+    }
+
+    p {
+        margin: 10px 0;
+        text-align: justify;
+    }
+
+    strong {
+        color: $color-rust;
+        font-weight: bold;
+    }
+
+    ul {
+        margin: 12px 0;
+        padding-left: 24px;
+
+        li {
+            margin: 8px 0;
+
+            strong {
+                color: $color-orange;
+            }
+        }
+    }
+}

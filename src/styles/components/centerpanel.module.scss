@@ -1,0 +1,186 @@
+@use '../variables' as *;
+@use '../mixins' as *;
+
+.center {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
+    max-width: $max-width;
+    flex: 1;
+    min-height: 0;
+    gap: 8px;
+}
+
+.head {
+    display: flex;
+    align-items: baseline;
+    justify-content: center;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+.location {
+    font-family: $font-display;
+    color: $color-orange;
+    font-size: clamp(1.6rem, 4vw, 2.4rem);
+    letter-spacing: 0.06em;
+    margin: 0;
+}
+
+.sector {
+    font-family: $font-display;
+    color: $color-orange;
+    font-size: clamp(1.1rem, 3vw, 1.5rem);
+    letter-spacing: 0.05em;
+}
+
+.time {
+    color: $color-text;
+    font-size: clamp(0.9rem, 2.5vw, 1.1rem);
+    font-variant-numeric: tabular-nums;
+}
+
+.image {
+    position: relative;
+    width: 100%;
+    @include ui-panel;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    background:
+        linear-gradient(160deg, rgba($color-dark-rust, 0.35), rgba($color-bg-alt, 0.6)),
+        repeating-linear-gradient(45deg, rgba($color-frame, 0.25) 0 2px, transparent 2px 12px);
+    transition: border-color 0.2s;
+
+    // Изображения 1:1 — блок квадратный и строго по размеру картинки
+    aspect-ratio: 1 / 1;
+    width: min(100%, 60vh);
+    align-self: center;
+
+    &.clickable { cursor: pointer; }
+    &.clickable:hover { border-color: $color-rust; }
+}
+
+
+.imageImg {
+    max-width: 100%;
+    max-height: 100%;
+    width: auto;
+    height: auto;
+    object-fit: contain;
+    display: block;
+    border-radius: $border-radius-md;
+}
+
+.barBadge {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    z-index: 2;
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.1rem;
+    line-height: 1;
+    color: $color-orange;
+    background: rgba($color-bg-alt, 0.85);
+    border: 1px solid $color-rust;
+    box-shadow: $shadow-rust-soft;
+    animation: pulse 1.6s ease-in-out infinite;
+}
+
+@keyframes pulse {
+    0%, 100% {
+        box-shadow: 0 0 6px rgba($color-rust, 0.5);
+    }
+    50% {
+        box-shadow: 0 0 16px rgba($color-rust, 0.9);
+    }
+}
+
+.imageLabel {
+    font-family: $font-display;
+    font-size: clamp(1.4rem, 4vw, 2rem);
+    color: rgba($color-orange, 0.85);
+}
+
+.hint {
+    font-size: 0.75rem;
+    color: $color-text-dim;
+}
+
+.eventPanel {
+    width: min(100%, 60vh);
+    align-self: center;
+    min-height: 52px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    box-sizing: border-box;
+}
+
+.confirm {
+    @include ui-panel;
+    width: 100%;
+    padding: 12px 10px;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    align-items: center;
+    color: $color-text;
+    cursor: pointer;
+    font-family: $font-primary;
+    font-size: 0.95rem;
+    transition: border-color 0.2s;
+    box-sizing: border-box;
+
+    &:hover {
+        border-color: $color-rust;
+        color: $color-orange;
+    }
+}
+
+.confirmSub {
+    font-size: 0.72rem;
+    color: $color-text-dim;
+}
+
+.stationBtn {
+    @include btn-secondary;
+    margin: 0;
+    width: 100%;
+    padding: 12px;
+    font-size: 1rem;
+    box-sizing: border-box;
+}
+
+.mutantEvent {
+    @include ui-panel;
+    width: 100%;
+    padding: 12px 10px;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    align-items: center;
+    color: $color-danger-light;
+    cursor: pointer;
+    font-family: $font-primary;
+    font-size: 0.95rem;
+    font-weight: 600;
+    transition: all 0.2s;
+    box-sizing: border-box;
+    background: rgba($color-danger, 0.1);
+    border-color: rgba($color-danger, 0.4);
+
+    &:hover {
+        border-color: $color-danger;
+        color: $color-danger-lighter;
+        background: rgba($color-danger, 0.2);
+    }
+}

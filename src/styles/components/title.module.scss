@@ -1,0 +1,20 @@
+@use '../variables' as *;
+@use '../mixins' as *;
+
+.title {
+    text-align: center;
+    font-family: $font-display;
+    font-size: clamp(3rem, 11vw, 6.5rem);
+    background: linear-gradient(135deg, $color-rust 0%, $color-dark-rust 45%, $color-orange 100%);
+    background-clip: text;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    text-shadow: $shadow-rust;
+    margin: 0;
+    letter-spacing: 0.05em;
+    user-select: none;
+
+    @include mobile {
+        font-size: clamp(2.6rem, 13vw, 4.5rem);
+    }
+}

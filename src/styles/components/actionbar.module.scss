@@ -1,0 +1,25 @@
+@use '../variables' as *;
+@use '../mixins' as *;
+
+.bar {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.action {
+    @include ui-panel;
+    padding: 8px 16px;
+    color: $color-text;
+    cursor: pointer;
+    font-family: $font-primary;
+    font-size: 0.9rem;
+    transition: all 0.2s;
+
+    &:hover {
+        border-color: $color-rust;
+        color: $color-orange;
+    }
+}

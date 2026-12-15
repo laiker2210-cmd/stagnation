@@ -1,0 +1,87 @@
+@use '../variables' as *;
+@use '../mixins' as *;
+
+.topbar {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 8px 16px;
+    background: rgba($color-bg, 0.92);
+    border-bottom: 1px solid rgba($color-frame, 0.5);
+    flex-shrink: 0;
+    width: 100%;
+    max-width: $max-width;
+    margin: 0 auto;
+    box-sizing: border-box;
+}
+
+.vitals {
+    flex: 1;
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    gap: 8px;
+    min-width: 0;
+
+    @include mobile {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 6px;
+    }
+}
+
+.vital {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    min-width: 0;
+}
+
+.label {
+    font-size: 0.7rem;
+    color: $color-text-dim;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.track {
+    height: 8px;
+    background: $color-bg-alt-2;
+    border-radius: 4px;
+    overflow: hidden;
+}
+
+.fill {
+    height: 100%;
+    background: linear-gradient(90deg, $color-dark-rust, $color-rust);
+    border-radius: 4px;
+    transition: width 0.3s ease;
+}
+
+.value {
+    font-size: 0.7rem;
+    color: $color-text;
+}
+
+.heart {
+    flex-shrink: 0;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    border: 1px solid rgba($color-frame, 0.6);
+    background: $color-bg-alt-2;
+    color: $color-rust;
+    font-size: 1.5rem;
+    line-height: 1;
+    cursor: pointer;
+    transition: all 0.2s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0;
+
+    &:hover {
+        border-color: $color-rust;
+        box-shadow: $shadow-rust-soft;
+        color: $color-orange;
+    }
+}

@@ -1,0 +1,22 @@
+@use '../variables' as *;
+@use '../animations' as *;
+
+.ash {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: $z-ash;
+    overflow: hidden;
+}
+
+.particle {
+    position: absolute;
+    bottom: -30px;
+    width: var(--size);
+    height: var(--size);
+    background: linear-gradient(to top, $color-orange, $color-rust, transparent);
+    border-radius: 40% 60% 50% 50%;
+    box-shadow: $shadow-rust-soft;
+    opacity: 0;
+    animation: ash-rise linear infinite;
+}

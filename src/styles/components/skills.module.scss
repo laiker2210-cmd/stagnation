@@ -1,0 +1,92 @@
+@use '../variables' as *;
+@use '../mixins' as *;
+
+.content {
+    max-width: 640px;
+}
+
+.title {
+    text-align: center;
+    color: $color-orange;
+    margin-bottom: 10px;
+    font-size: 1.4rem;
+}
+
+.empty {
+    text-align: center;
+    color: $color-text-dim;
+    padding: 24px 0;
+    font-size: 0.95rem;
+}
+
+.clsHead {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 6px;
+}
+
+.clsName {
+    color: $color-orange;
+    font-weight: bold;
+    font-size: 1.15rem;
+}
+
+.clsLevel {
+    color: $color-text-dim;
+    font-size: 0.85rem;
+}
+
+.clsDesc {
+    color: $color-text;
+    font-size: 0.85rem;
+    margin-bottom: 12px;
+}
+
+.skills {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    max-height: 50vh;
+    overflow-y: auto;
+    padding-right: 4px;
+}
+
+.skill {
+    padding: 10px 12px;
+    background: $color-bg-alt;
+    border: 1px solid rgba($color-frame, 0.4);
+    border-radius: $border-radius-md;
+}
+
+.skillTop {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 4px;
+}
+
+.skillName {
+    color: $color-text;
+    font-weight: bold;
+}
+
+.skillBonus {
+    color: $color-rust;
+    font-weight: bold;
+    font-variant-numeric: tabular-nums;
+}
+
+.skillEffect {
+    color: $color-text-dim;
+    font-size: 0.8rem;
+}
+
+.hint {
+    color: $color-text-dim;
+    font-size: 0.82rem;
+    margin-top: 12px;
+    text-align: center;
+}

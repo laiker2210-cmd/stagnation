@@ -1,0 +1,110 @@
+// === АДАПТИВНОСТЬ ===
+@use 'variables' as *;
+
+@mixin mobile {
+    @media (max-width: 480px) {
+        @content;
+    }
+}
+
+@mixin tablet {
+    @media (min-width: 481px) and (max-width: 768px) {
+        @content;
+    }
+}
+
+@mixin desktop {
+    @media (min-width: 769px) {
+        @content;
+    }
+}
+
+// === FLUID TYPOGRAPHY ===
+@function fluid($min, $max, $min-vw: 320, $max-vw: 1200) {
+    @return clamp(#{$min}rem, calc(#{$min}rem + (#{$max} - #{$min}) * ((100vw - #{$min-vw}px) / (#{$max-vw} - #{$min-vw}))), #{$max}rem);
+}
+
+// === КНОПКИ ===
+@mixin btn-base {
+    width: 100%;
+    padding: 15px;
+    margin: 8px 0;
+    font-size: 1.2rem;
+    border: none;
+    border-radius: $border-radius-md;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    font-family: $font-primary;
+
+    &:hover {
+        transform: translateY(-2px);
+        filter: brightness(1.1);
+    }
+
+    &:active {
+        transform: translateY(0);
+    }
+}
+
+@mixin btn-primary {
+    @include btn-base;
+    background: $color-rust;
+    color: #000;
+    font-weight: bold;
+}
+
+@mixin btn-secondary {
+    @include btn-base;
+    background: #3a2210;
+    color: #ddd;
+
+    &:hover {
+        background: #4a2a15;
+    }
+}
+
+// === ИНПУТЫ ===
+@mixin input-base {
+    width: 100%;
+    margin: 8px 0;
+    padding: 14px;
+    background: $color-bg-alt;
+    border: 2px solid $color-frame;
+    color: white;
+    font-size: 1.05rem;
+    border-radius: $border-radius-md;
+    font-family: $font-primary;
+    transition: border-color 0.3s;
+
+    &:focus {
+        outline: none;
+        border-color: $color-rust;
+        box-shadow: 0 0 10px rgba(255, 69, 0, 0.3);
+    }
+
+    &::placeholder {
+        color: rgba(255, 255, 255, 0.4);
+    }
+}
+
+// === ЦЕНТРИРОВАНИЕ ===
+@mixin center-flex {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+// === РАМКА ФОРМЫ ===
+@mixin framed-panel {
+    background: rgba(15, 8, 4, 0.92);
+    border: 3px solid $color-frame;
+    border-radius: $border-radius-lg;
+    box-shadow: $shadow-frame;
+}
+
+// === ПАНЕЛЬ ИГРОВОГО ИНТЕРФЕЙСА ===
+@mixin ui-panel {
+    background: rgba($color-bg-alt, 0.9);
+    border: 1px solid rgba($color-frame, 0.6);
+    border-radius: $border-radius-md;
+}
