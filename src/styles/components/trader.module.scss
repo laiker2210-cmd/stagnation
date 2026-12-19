@@ -1,5 +1,5 @@
-@use '../variables' as *;
-@use '../mixins' as *;
+@use "../variables" as *;
+@use "../mixins" as *;
 
 .content {
     max-width: 600px;
@@ -30,9 +30,9 @@
 
 .tab {
     @include ui-panel;
-    padding: 8px 16px;
+    padding: 6px; // 13c: 8px 16px → 6px (контрол-вкладка)
     color: $color-text;
-    font-size: 0.9rem;
+    font-size: 0.99rem;
     cursor: pointer;
     transition: all 0.2s;
 
@@ -52,18 +52,32 @@
     display: flex;
     flex-direction: column;
     gap: 8px;
-    max-height: 60vh;
-    overflow-y: auto;
+    // 14c: естественная высота (пагинация ×10 ограничивает содержимое; скроллит документ — модель min-height:100dvh)
+    // 10b-скролл ВНУТРИ панели убран: .pagePanel flex:1 фиксировал высоту → .item (overflow:hidden, min-height:auto→0) сжимался ниже контента — форма строки 2 клипалась (элемент 381×47, форма на y=300 при низе 286)
+    flex: 0 0 auto;
+    padding: 2px 0 6px;
+    max-height: none;
 }
 
 .item {
     @include ui-panel;
-    padding: 10px;
-    display: flex;
-    justify-content: space-between;
+    display: grid; // 17c: desktop «змейка» - фиксированные колонки: [иконка 71][имя 1fr ellipsis][цена ~92][поле 56][пресеты 36×4][Купить 110]; align-items center 36
+    flex-shrink: 0; // 14c: страховка от сжатия ниже контента
+    grid-template-columns: 71px 1fr 92px 56px repeat(4, 36px) 110px; // 17c: колонки «змейки»
+    grid-template-rows: auto;
     align-items: center;
-    gap: 12px;
+    column-gap: 6px;
+    row-gap: 0;
     overflow: hidden;
+    padding: 0 5px 0 0; // отступ справа до края карточки
+
+    @include mobile {
+        // 16c+17c: сетка владельца: иконка 71 (колонка 1, вся высота 3 строки, gap 2) | имя строка1 | форма строка2 | цена строка3
+        grid-template-columns: var(--icon-item-size) 1fr;
+        grid-template-rows: auto auto auto;
+        column-gap: 6px; //
+        padding: 4px 5px 0 4px; // 5px на 320-м съедает много ширины
+    }
 
     &.expanded {
         border-color: $color-rust;
@@ -103,7 +117,7 @@
     flex-shrink: 0;
     position: relative;
     display: grid;
-    grid-template-areas: 'action';
+    grid-template-areas: "action";
     grid-template-columns: 1fr;
     grid-template-rows: 1fr;
 }
@@ -111,7 +125,7 @@
 .actionWrapper {
     grid-area: action;
     display: grid;
-    grid-template-areas: 'btn qty';
+    grid-template-areas: "btn qty";
     grid-template-columns: 1fr;
     grid-template-rows: 1fr;
     align-items: center;
@@ -120,7 +134,7 @@
     overflow: hidden;
 }
 
-// Кнопка и список занимают одно пространство — заменяют друг друга
+// Кнопка и список занимают одно пространство - заменяют друг друга
 .btn,
 .qtyList {
     grid-area: action;
@@ -151,7 +165,7 @@
     }
 }
 
-// Выпадающий список количества — заменяет кнопку по высоте и ширине
+// Выпадающий список количества - заменяет кнопку по высоте и ширине
 .qtyList {
     display: none;
     align-items: center;
@@ -200,4 +214,257 @@
 .allBtn {
     font-weight: 600;
     color: $color-orange;
+}
+
+// 11: единый токен мелких контролов формы покупки (1px / padding 6px / высота 32 desktop
+// 36 mobile touch-цель / радиус md / шрифт .8rem), ряд: [Кол-во:][поле 76][пресеты - desktop][spacer][Купить · N ₽];
+// mobile: nowrap [поле 76][Купить flex:1], пресеты и метка скрыты (CSS media, JSX не тронут).
+.shopItemPurchaseDetails {
+    @include mobile {
+        grid-column: 2; // 16c: форма - строка 2, колонка 2 (grid .item mobile)
+        grid-row: 2;
+        width: 100%; // колонка 2 во всю ширину (растягивает spacer-кнопку к правому краю)
+        flex: 0 0 auto; // рост только содержимым в сетке
+        flex-wrap: nowrap; // mobile: [поле][Купить] в одном ряду без клипа
+        justify-content: flex-start; // поле слева, spacer - margin-left:auto кнопки в ряду
+    }
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-wrap: nowrap; // desktop: форма строка 1 - [поле][пресеты ×1/×5/×10/×50][spacer][Купить · N ₽] одной строкой
+    flex: 1 0 0%; // desktop: форма растит строку 1 (одна строка с карточкой), mobile-сетка ниже
+    min-width: 0;
+    justify-content: flex-end; // кнопка «Купить» - к правому краю (spacer-эффект без доп. элемента)
+
+    .qtyLabel,
+    .qtyField,
+    .qtyPick,
+    .buyBtn {
+        height: 32px; // desktop touch-цель 32
+        font-size: 0.8rem;
+    }
+
+    .qtyPick,
+    .buyBtn {
+        padding: 6px; // было 6px 12px / 4px 8px - единый 6px
+    }
+
+    .qtyLabel {
+        color: $color-text-dim;
+        flex-shrink: 0;
+        white-space: nowrap;
+    }
+
+    .qtyField {
+        @include input-base; // фон/бордер/радиус - токен инпутов _mixins.scss:67 (бордер 2px → 1px ниже)
+        width: 76px;
+        flex-shrink: 0;
+        margin: 0;
+        padding: 6px;
+        text-align: center;
+        border: 1px solid rgba($color-frame, 0.6); // 1px единый токен (было 2px input-base)
+        border-radius: $border-radius-md;
+        -moz-appearance: textfield;
+
+        &::-webkit-outer-spin-button,
+        &::-webkit-inner-spin-button {
+            -webkit-appearance: none;
+            margin: 0;
+        }
+
+        &:focus {
+            outline: none;
+            border-color: $color-rust;
+            box-shadow: 0 0 10px rgba(255, 69, 0, 0.3);
+        }
+    }
+
+    .qtyPicks {
+        display: flex;
+        gap: 4px;
+        flex-wrap: wrap;
+        flex: 1 1 auto;
+        min-width: 0;
+    }
+
+    .qtyPick {
+        @include ui-panel; // карточный токен 1px - панель 1px единый рамочный токен (11)
+        padding: 6px;
+        color: $color-text;
+        cursor: pointer;
+        flex: 0 0 auto;
+        text-align: center;
+        white-space: nowrap;
+        border-radius: $border-radius-md;
+        transition: all 0.15s;
+
+        &:hover:not(:disabled) {
+            border-color: $color-rust;
+            color: $color-orange;
+        }
+
+        &.selected {
+            border-color: $color-rust;
+            color: $color-orange;
+            background: rgba($color-rust, 0.15);
+            font-weight: 600;
+        }
+
+        &:disabled {
+            opacity: 0.4;
+            cursor: not-allowed;
+        }
+    }
+
+    .buyBtn {
+        @include ui-panel;
+        padding: 6px;
+        color: $color-text;
+        cursor: pointer;
+        font-weight: 600;
+        white-space: nowrap;
+        flex: 0 0 auto;
+        margin-left: auto; // правый край ряда (desktop)
+        border-radius: $border-radius-md;
+        transition: all 0.2s;
+
+        &:hover:not(:disabled) {
+            border-color: $color-rust;
+            color: $color-orange;
+            background: rgba($color-rust, 0.1);
+        }
+
+        &:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+    }
+
+    @include mobile {
+        gap: 4px; // 18b: шаг ряда [поле][пресеты 4×26][Купить] компактный
+        flex-wrap: nowrap; // mobile: [поле][пресеты][Купить] в одном ряду (спека 18b)
+        justify-content: flex-start;
+
+        .qtyLabel {
+            display: none; // 12c: метка «Кол-во:» скрыта на mobile (в ряду не колонка-паддинга)
+        }
+
+        .qtyPicks {
+            display: flex; // 18b: пресеты ВИДИМЫ в ряду 2 mobile (снято display:none), wrap между пресетами фолбэк
+            gap: 4px;
+            min-width: 0;
+            max-width: 100%;
+            flex-wrap: wrap;
+        }
+
+        .qtyPick {
+            width: 29px;
+            height: 31px;
+            flex: 0 0 29px; // было 30: -1px на пресет = -4px на ряд, воздух кнопке «Купить»
+            font-size: 0.88rem;
+            padding: 5px;
+        }
+
+        .qtyField {
+            flex: 0 0 48px; // было 56: отдаём 8px кнопке под «Купить»
+            width: auto;
+            min-width: 44px;
+        }
+
+        .qtyPicks {
+            gap: 2px; // было 4: экономим 6px в ряду 320px
+        }
+
+        .buyBtn {
+            width: auto;
+            flex: 1 1 auto;
+            min-width: 52px;
+            padding: 4px 3px;
+            text-align: center;
+            font-size: 0.8rem;
+            height: 31px; // фикс: держим ту же touch-цель, что у пресетов
+            align-self: center; // фикс: не тянуться по высоте ряда
+        }
+    }
+} // 12c: .shopItemPurchaseDetails закрыт - правила .priceLine ниже на уровне модуля (DOM: p вне формы)
+
+// 12a: строка «Цена: N ₽» - только mobile (DOM: p вне .shopItemPurchaseDetails; правило уровня модуля)
+.priceLine {
+    display: none; // 16c desktop: строка 3 скрыта на десктопе (цена на кнопке «Купить · N ₽»), mobile — block ниже
+    width: 100%;
+    min-width: 0;
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+    color: $color-text-dim;
+    font-size: 0.72rem; // 15c: 0.72rem (мельче itemDesc 0.75)
+    text-align: left;
+    margin: 2px 0 0;
+}
+
+@include mobile {
+    .priceLine {
+        display: block; // 16c mobile: строка 3 видна (имя строка1 → форма строка2 → цена строка3, DOM-порядок=визуальный)
+        text-align: left; // 16c: ПО ЛЕВОМУ краю колонки 2 - выравнивание с именем (НЕ вправо)
+        font-size: 0.9rem;
+        grid-column: 2; // строка 3, колонка 2 - левое смещение совпадает с именем
+        grid-row: 3;
+    }
+
+    .buyPrice {
+        display: none; // 16c mobile: цена не на кнопке (строка 3), десктоп — «Купить · N ₽»
+    }
+
+    // 16c: .item сетка - см. базовый @include mobile выше (flex-wrap фолбэк удалён, grid задаётся там)
+}
+
+// 17c: desktop ≥481 - «змейка»: места формы-детей grid .item, высоты 36, ширины колонок, шрифты 0.99 (mobile не трогаем)
+@media (min-width: 600px) {
+    .itemActionsSell {
+        grid-column: 3 / -1; // продающий ряд: actions от колонки цены до края, а не в 92px
+    }
+
+    .shopItemPurchaseDetails {
+        display: contents; // поле/пресеты/кнопка - сами ячейки сетки .item
+    }
+
+    .shopItemPurchaseDetails .qtyLabel {
+        display: none; // 17c: «Кол-во:» нет в колонках десктоп-спеки (колонка 4 - само поле 56)
+    }
+
+    .shopItemPurchaseDetails .qtyField,
+    .shopItemPurchaseDetails .qtyPick,
+    .shopItemPurchaseDetails .buyBtn {
+        height: 36px; // 17c desktop: все контролы 36 (base 32 спрятан в .shopItemPurchaseDetails (0,2,0))
+    }
+
+    .shopItemPurchaseDetails .qtyField {
+        grid-column: 4;
+        grid-row: 1;
+        width: 56px; // 17c: поле 56 на desktop (base 76 в .shopItemPurchaseDetails (0,2,0) - префикс сильнее)
+        flex: 0 0 56px;
+    }
+
+    .shopItemPurchaseDetails .qtyPicks {
+        display: contents; // 4 кнопки пресетов - сами ячейки колонок 5-8
+    }
+
+    .shopItemPurchaseDetails .qtyPick {
+        width: 36px; // 17c: пресет 36
+        flex: 0 0 36px;
+        font-size: 0.99rem; // 17c: пресеты 0.99 на десктопе
+    }
+
+    .shopItemPurchaseDetails .buyBtn {
+        grid-column: 9;
+        grid-row: 1;
+        width: 110px; // 17c: кнопка фикс 110
+        text-align: center; // 17c: текст по центру фиксированной кнопки
+    }
+
+    .shopItemPurchaseDetails .priceLine {
+        grid-column: 3;
+        grid-row: 1;
+        font-size: 0.99rem; // 17c (на десктопе скрыта base display:none - колонка 92 зарезервирована)
+    }
 }

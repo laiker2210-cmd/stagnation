@@ -3,7 +3,7 @@ import { MONTHS_SHORT } from '@/data/constants';
 import Modal from './Modal';
 import styles from '@/styles/components/register.module.scss';
 
-export default function RegisterModal({ isOpen, onClose, onOpenAgreement, onLogin }) {
+export default function RegisterModal({ isOpen, onClose, onOpenAgreement, onLogin, page = false }) {
     const [form, setForm] = useState({
         nick: '', email: '', pass: '', pass2: '',
         day: '', month: '', year: '', agree: false
@@ -27,7 +27,7 @@ export default function RegisterModal({ isOpen, onClose, onOpenAgreement, onLogi
     };
 
     return (
-        <Modal onClose={onClose} contentClassName={styles.content}>
+        <Modal onClose={onClose} page={page} contentClassName={styles.content}>
             <h2 className={styles.title}>Регистрация нового игрока</h2>
 
             <input type="text" placeholder="Никнейм" value={form.nick} onChange={handleChange('nick')} className={styles.input} />

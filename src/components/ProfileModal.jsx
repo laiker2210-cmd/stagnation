@@ -1,9 +1,11 @@
 import { classes, CLASS_LEVELS, factions } from '@/data/classes';
 import { statistics } from '@/data/pda';
 import { usePlayer } from '@/store/playerStore';
+import { formatMoney } from '@/utils/format';
 import Modal from './Modal';
 import Avatar from './Avatar';
 import styles from '@/styles/components/profile.module.scss';
+import panelStyles from '@/styles/components/pagepanel.module.scss';
 
 // Профиль игрока (раздел 1.4): аватар, класс, валюта, кнопки переходов, репутация, статистика.
 const SECTIONS = [
@@ -21,6 +23,8 @@ export default function ProfileModal({
     onOpenClass,
     onOpenAvatar,
     onExit,
+    page = false,
+    pageNav = true,
 }) {
     const { state } = usePlayer();
     const selected = classes.find((c) => c.id === state.selectedClass) || null;
@@ -34,7 +38,7 @@ export default function ProfileModal({
     };
 
     return (
-        <Modal onClose={onClose} onBack={onBack} contentClassName={`${styles.content} modal-standard`}>
+        <Modal onClose={onClose} onBack={onBack} page={page} pageNav={pageNav} contentClassName={page ? `${panelStyles.pagePanel}` : `${styles.content} modal-standard`}>
             <h2 className={styles.title}>Профиль</h2>
 
             <div className={styles.avatarWrap}>
@@ -73,6 +77,11 @@ export default function ProfileModal({
                         {selected ? `${selected.name} · ${CLASS_LEVELS[classLevel - 1]}` : '—'}
                     </span>
                 </div>
+                {selected && (
+                    <p className={styles.value}>
+                        {selected.description}
+                    </p>
+                )}
                 <div className={styles.row}>
                     <span className={styles.label}>Пол</span>
                     <span className={styles.value}>{state.gender === 'male' ? 'мужской' : state.gender === 'female' ? 'женский' : '—'}</span>
@@ -103,7 +112,7 @@ export default function ProfileModal({
                 </div>
                 <div className={styles.row}>
                     <span className={styles.label}>Чёрные рубли</span>
-                    <span className={styles.value}>{state.blackRubles}</span>
+                    <span className={styles.value}>{formatMoney(state.blackRubles)} ₽</span>
                 </div>
                 <div className={styles.row}>
                     <span className={styles.label}>Жетоны метро (ЖМ)</span>

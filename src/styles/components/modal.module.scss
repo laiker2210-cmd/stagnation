@@ -191,3 +191,45 @@
         }
     }
 }
+
+// === 10a ♥: оверлей page-ветки HealthModal (HealthModal.jsx page-ветка).
+// Переиспользование ТОКЕНА существующего оверлея .modal (modal.module.scss:5-13:
+// fixed, rgba(0,0,0,0.93), blur(4px), z $z-modal=100) — не новый цвет/класс.
+// top: var(--topbar-h) вместо inset:0 top 0 — .game объявляет --topbar-h 57/100
+// (game.module.scss:10a, факт +1px). Тот же файл ПОСЛЕ .modal (равная специфичность,
+// правило позже → top бьёт inset:0 детерминированно; z-index 100 остаётся от .modal).
+.modal.modalOverlay {
+    top: var(--topbar-h);
+}
+
+// 10a ♥: окно сердца в видимой зоне — между topbar (var(--topbar-h)) и нижним меню
+// (72px — navpanel.module.scss:13; z 1000 — :19). Числа — факты проекта: 12 = .body gap
+// (game.module.scss:27), 32 = 2×16 .body padding:28, $max-width 850 (_variables.scss:33),
+// padding 48/20/20 и 44/14/14 — дословно .modal-standard:92/:98, рамка/фон/радиус —
+// @include framed-panel (панельный токен, как карточки .center). Тот же файл ПОСЛЕ
+// .content (0,1,0) → .modalWindow (0,1,0, позже) бьёт width 92%→calc(100%-32px),
+// margin 40/80→0, padding 56/24→48/20, position relative→fixed детерминированно
+// в одном файле; .modal-standard в page-ветке — инертный plain-string (9a-факт).
+// Только page-ветка HealthModal (HealthModal.jsx:10a); page=false ветка не меняется.
+.modalWindow {
+    position: fixed;
+    top: calc(var(--topbar-h) + 12px);
+    bottom: calc(72px + 12px);
+    left: 0;
+    right: 0;
+    margin: 0 auto;
+    width: calc(100% - 32px);
+    max-width: $max-width;
+    max-height: calc(100dvh - var(--topbar-h) - 12px - 72px - 12px);
+    overflow-y: auto;
+    overflow-x: hidden;
+    box-sizing: border-box;
+    @include framed-panel;
+    padding: 48px 20px 20px;
+
+    @include mobile {
+        width: calc(100% - 32px);
+        margin: 0 auto;
+        padding: 44px 14px 14px;
+    }
+}

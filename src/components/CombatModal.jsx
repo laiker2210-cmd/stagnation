@@ -24,7 +24,7 @@ const ATTACK_COOLDOWNS = {
     ranged: 6000,
 };
 
-export default function CombatModal({ onClose, target }) {
+export default function CombatModal({ onClose, target, page = false }) {
     const { state, update } = usePlayer();
     const [log, setLog] = useState([]);
     const [combatOver, setCombatOver] = useState(false);
@@ -361,7 +361,7 @@ export default function CombatModal({ onClose, target }) {
     }
 
     return (
-        <Modal onClose={onClose} contentClassName={`${styles.content} modal-standard`} disableClose={true}>
+        <Modal onClose={onClose} page={page} contentClassName={`${styles.content} modal-standard`} disableClose={true}>
             {/* Верхняя часть: персонаж */}
             <div className={styles.topSection}>
                 <div className={styles.character}>

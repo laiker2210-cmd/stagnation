@@ -84,6 +84,17 @@ function loadState() {
     }
 }
 
+// Записывает дефолтный игровой стейт в localStorage (этап (а)) — «вход» без API.
+// Нужно на этапе (а): PlayerProvider пишет ключ только после маунта, а RequireAuth
+// проверяет ключ до маунта игрового дерева. После этапа (в) заменяется серверной сессией.
+export function seedPlayerState() {
+    try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(defaultState()))
+    } catch {
+        // localStorage может быть недоступен (приватный режим и т.п.)
+    }
+}
+
 const PlayerContext = createContext(null);
 
 export function PlayerProvider({ children }) {

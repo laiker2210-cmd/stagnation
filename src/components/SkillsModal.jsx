@@ -4,13 +4,13 @@ import Modal from './Modal';
 import styles from '@/styles/components/skills.module.scss';
 
 // Навыки выбранного класса (раздел 7). Бонусы показываются для текущего уровня класса.
-export default function SkillsModal({ onClose, onBack }) {
+export default function SkillsModal({ onClose, onBack, page = false }) {
     const { state } = usePlayer();
     const selected = classes.find((c) => c.id === state.selectedClass) || null;
     const classLevel = selected ? state.classLevels[selected.id] ?? 1 : 1;
 
     return (
-        <Modal onClose={onClose} onBack={onBack} contentClassName={`${styles.content} modal-standard`}>
+        <Modal onClose={onClose} onBack={onBack} page={page} contentClassName={`${styles.content} modal-standard`}>
             <h2 className={styles.title}>Навыки</h2>
 
             {!selected ? (

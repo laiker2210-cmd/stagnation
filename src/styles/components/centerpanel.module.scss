@@ -9,7 +9,23 @@
     max-width: $max-width;
     flex: 1;
     min-height: 0;
-    gap: 8px;
+    gap: 10px;
+
+    // Каждому прямому блоку секции — карточка: рамка как у изображения станции
+    // (ui-panel: 1px solid rgba($color-frame,0.6)) + фон как у .content (rgba(15,8,4,0.92)).
+    // Специфичность (0,2,0): перекрывает одиночно-классовые правила модуля независимо от
+    // порядка исходников и не зависит от того, попал ли токен .card в JSX каждому блоку.
+    > .head,
+    > .image,
+    > .stationWrap,
+    > .stationActions,
+    > .eventPanel, > .category,
+    > .chat {
+        @include ui-panel;
+        background: rgba(15, 8, 4, 0.92);
+        border-radius: $border-radius-md;
+        box-sizing: border-box;
+    }
 }
 
 .head {
@@ -56,8 +72,8 @@
     transition: border-color 0.2s;
 
     // Изображения 1:1 — блок квадратный и строго по размеру картинки
-    aspect-ratio: 1 / 1;
-    width: min(100%, 60vh);
+    height: auto;
+    width: 100%;
     align-self: center;
 
     &.clickable { cursor: pointer; }
@@ -184,3 +200,71 @@
         background: rgba($color-danger, 0.2);
     }
 }
+
+// Станционные кнопки под изображением станции (итерация 3d): блок отступает 10px от картинки (gap колонки).
+.stationActions {
+    width: 100%;
+    max-width: $max-width;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    margin-top: 0;
+}
+
+.specials {
+    display: flex;
+    gap: 10px;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+.special {
+    @include ui-panel;
+    padding: 10px 18px;
+    color: $color-text;
+    cursor: pointer;
+    font-family: $font-primary;
+    font-size: 0.99rem;
+    transition: all 0.2s;
+
+    &:hover {
+        border-color: $color-rust;
+        color: $color-orange;
+    }
+}
+
+.points {
+    display: flex;
+    gap: 10px;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+.pointIcon {
+    @include ui-panel;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    padding: 10px 8px;
+    color: $color-text-dim;
+    cursor: pointer;
+    font-family: $font-primary;
+    transition: all 0.2s;
+    box-sizing: border-box;
+
+    &:hover {
+        border-color: $color-rust;
+        color: $color-orange;
+    }
+}
+
+.pointSvg {
+    width: 24px;
+    height: 24px;
+    display: block;
+}
+.head { width: 100%; }
+.stationActions { padding: 12px; gap: 12px; }

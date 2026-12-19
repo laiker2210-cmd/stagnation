@@ -8,7 +8,9 @@ import {
     createEquipmentInstance,
 } from '@/data/items';
 import ItemCard from './ItemCard';
+import pagerStyles from '@/styles/components/chatpanel.module.scss';
 import styles from '@/styles/components/backpack.module.scss';
+import panelStyles from '@/styles/components/pagepanel.module.scss';
 
 const ITEM_TYPE_COLORS = {
     weapon: '#e74c3c',
@@ -73,6 +75,7 @@ export default function BackpackPanel() {
     const [tab, setTab] = useState('inventory');
     const [filter, setFilter] = useState('all');
     const [expandedIndex, setExpandedIndex] = useState(null);
+    const [page, setPage] = useState(1); // 12d: пагинация по 10, сброс при смене вкладки — в onClick таба
 
     const secondary = useMemo(() => deriveSecondary(state.appliedStats), [state.appliedStats]);
     const backpackBonus = useMemo(
@@ -92,6 +95,15 @@ export default function BackpackPanel() {
         if (filter === 'all') return true;
         return item.type === filter;
     }), [state.inventory, filter]);
+
+    // 12d: пагинация по 10 (паттерн ChatPanel: полный массив в памяти, в DOM — срез страницы).
+    // Сброс страницы — в обработчике смены вкладки (setPage(1) в onClick таба), без эффектов.
+    const listArr = useMemo(() => (tab === 'inventory' ? visibleStacks : EQUIPMENT_SLOTS), [tab, visibleStacks]);
+    const totalPages = useMemo(() => Math.max(1, Math.ceil(listArr.length / 10)), [listArr]);
+    const clampedPage = Math.min(Math.max(page, 1), totalPages);
+    const listPage = useMemo(() => listArr.slice((clampedPage - 1) * 10, clampedPage * 10), [listArr, clampedPage]);
+    const prevDisabled = clampedPage <= 1;
+    const nextDisabled = clampedPage >= totalPages;
 
     function equipFromStack(stack) {
         const item = ITEM_BY_ID[stack.itemId];
@@ -176,7 +188,7 @@ export default function BackpackPanel() {
     }
 
     return (
-        <div className={styles.content}>
+        <div className={panelStyles.pagePanel}>
             <h2 className={styles.title}>Рюкзак</h2>
 
             <div className={styles.carry}>
@@ -188,14 +200,14 @@ export default function BackpackPanel() {
                 <button
                     type="button"
                     className={`${styles.tab} ${tab === 'inventory' ? styles.activeTab : ''}`}
-                    onClick={() => setTab('inventory')}
+                    onClick={() => { setTab('inventory'); setPage(1); }}
                 >
                     Инвентарь
                 </button>
                 <button
                     type="button"
                     className={`${styles.tab} ${tab === 'equipment' ? styles.activeTab : ''}`}
-                    onClick={() => setTab('equipment')}
+                    onClick={() => { setTab('equipment'); setPage(1); }}
                 >
                     Амуниция
                 </button>
@@ -218,7 +230,7 @@ export default function BackpackPanel() {
 
                     <div className={styles.items}>
                         {visibleStacks.length === 0 && <p className={styles.empty}>Нет предметов по фильтру</p>}
-                        {visibleStacks.map((stack, index) => {
+                        {listPage.map((stack, index) => {
                             const item = ITEM_BY_ID[stack.itemId];
                             const canEquip = Boolean(item?.slot);
                             const canUse = item?.type === 'consumable' || item?.type === 'med';
@@ -328,7 +340,7 @@ export default function BackpackPanel() {
 
             {tab === 'equipment' && (
                 <div className={styles.items}>
-                    {EQUIPMENT_SLOTS.map((slot, index) => {
+                    {listPage.map((slot, index) => {
                         const entry = state.equipment?.[slot.id];
                         const itemId = entry ? (typeof entry === 'string' ? entry : entry.itemId) : null;
                         const item = itemId ? ITEM_BY_ID[itemId] : null;
@@ -390,6 +402,27 @@ export default function BackpackPanel() {
                             </div>
                         );
                     })}
+                </div>
+            )}
+            {totalPages > 1 && (
+                <div className={`${pagerStyles.pager} ${pagerStyles.card}`}>
+                    <button
+                        type="button"
+                        className={`${pagerStyles.chanBtn}${prevDisabled ? ` ${pagerStyles.disabled}` : ''}`}
+                        disabled={prevDisabled}
+                        onClick={() => setPage((p) => Math.max(1, p - 1))}
+                    >
+                        ‹ Назад
+                    </button>
+                    <span className={pagerStyles.pageCount}>стр. {clampedPage} из {totalPages}</span>
+                    <button
+                        type="button"
+                        className={`${pagerStyles.chanBtn}${nextDisabled ? ` ${pagerStyles.disabled}` : ''}`}
+                        disabled={nextDisabled}
+                        onClick={() => setPage((p) => Math.min(totalPages, p + 1))}
+                    >
+                        Вперёд ›
+                    </button>
                 </div>
             )}
         </div>

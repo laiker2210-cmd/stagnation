@@ -1,0 +1,62 @@
+@use '../variables' as *;
+@use '../mixins' as *;
+
+// === ЕДИНАЯ ПАНЕЛЬ СТРАНИЦЫ (итерация 9a): блок страницы в духе modal-standard,
+// но НЕ окно: рамка/фон/радиус - панельный токен @include framed-panel (как у карточек
+// .center, centerpanel.module.scss:24-27), ширина/горизонтальные отступы - ровно как у
+// контента /game: .body (game.module.scss:20-31, padding 12px 16px, align-items:center)
+// → .center (centerpanel.module.scss:4-12: width:100%, max-width:$max-width 850px).
+// Специфичность .pagePanel.pagePanel (0,2,0) - поверх modal.module .content (0,1,0) в
+// ЛЮБОМ порядке модулей в бандле (класс вынесен в отдельный файл → порядок недетерминирован).
+.pagePanel {
+    &.pagePanel {
+        // 10b: рамка 2px - один токен framed-panel (миксин _mixins.scss:98) везде (панели/окна/логин)
+        @include framed-panel;
+        width: 100%;
+        max-width: $max-width;
+        // 10b: пустого отступа сверху/снизу нет - панель вплотную под topbar (отступ 12px даёт
+        // padding .body); центрирование только горизонтально (margin: 0 auto, было 20/10/40 auto)
+        margin: 0 auto;
+        // 10b: внутренние отступы блока от бордера - товары не прижаты к краю рамки
+            padding: 20px 12px 20px; // было 20px 24px: боковые 12 вместо 24
+
+        position: relative;
+        max-height: none;
+        // 11: панель растёт с контентом (flex:1 0 auto) - длинная страница скроллит
+        // .body без выливания за бордер; короткая — по-прежнему заполняет полосу (grow:1).
+        display: flex;
+        flex-direction: column;
+        min-height: 0;
+        flex: 1 0 auto;
+
+        @include mobile {
+            width: 100%;
+            max-width: 100%;
+            // 10b: было 44px 14px 14px - 44px верх был зоной кнопок ←/× (pagePanelNav:44/48);
+            // у панелей без кнопок (/trade, /profile) это была пустота под шапкой
+                    padding: 16px 8px 16px; // было 16px во всех сторонах: боковые 8 - больше ширины контенту на узких
+
+            margin: 0 auto;
+        }
+
+        @include desktop {
+            margin: 0 auto;
+        }
+    }
+
+    // Модификатор: страница с кнопками «←»/«×» (рендер кнопок в Modal.jsx:51-60 =
+    // pageNav && !disableClose). Кнопки absolute: top 12px, высота 36px → низ ≈48px
+    // (modal.module.scss:37-38 .back, 62-63 .close). Тот же файл ПОСЛЕ .pagePanel →
+    // padding-top 48 бьёт 20 детерминированно (равная специфичность 0,2,0, порядок в файле).
+    // 10b: базовый padding-top больше не «пустой» (16/20 без кнопок) - 44/48 живёт ТОЛЬКО
+    // здесь, у панелей с реальными кнопками (avatar). Составной селектор матчит ТОЛЬКО
+    // элемент с обоими классами: обёртки без .pagePanel (♥-модалка page=true без pagePanel;
+    // настоящие модалки page=false) правило не трогает вовсе.
+    &.pagePanelNav {
+        padding-top: 48px;
+
+        @include mobile {
+            padding-top: 44px;
+        }
+    }
+}

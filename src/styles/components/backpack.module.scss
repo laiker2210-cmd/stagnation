@@ -35,7 +35,7 @@
 
 .tab {
     @include ui-panel;
-    padding: 8px 16px;
+    padding: 6px; // 13c: 8px 16px → 6px (контрол-вкладка)
     color: $color-text;
     font-size: 0.9rem;
     cursor: pointer;
@@ -84,14 +84,16 @@
     display: flex;
     flex-direction: column;
     gap: 8px;
-    max-height: 60vh;
-    overflow-y: auto;
+    // 14c: естественная высота (пагинация ×10 → скроллит документ, min-height:100dvh; .items flex:1 + overflow-y:auto сжимал .item ниже контента)
+    flex: 0 0 auto;
+    padding: 2px 0 6px;
+    max-height: none;
 }
 
 .item {
     @include ui-panel;
-    padding: 10px;
     display: flex;
+    flex-shrink: 0; // 14c: страховка от сжатия ниже контента (overflow:hidden → min-height:auto→0)
     justify-content: space-between;
     align-items: center;
     gap: 12px;
@@ -99,8 +101,9 @@
 
 .itemIcon {
     flex-shrink: 0;
-    width: 40px;
-    height: 40px;
+    width: var(--icon-item-size);
+    height: var(--icon-item-size);
+    object-fit: contain;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -109,6 +112,7 @@
     border-radius: $border-radius-md;
     overflow: hidden;
 }
+
 
 .itemIconImg {
     width: 100%;
@@ -195,7 +199,7 @@
 
 .card {
     margin-top: 16px;
-    padding: 12px;
+    padding: 6px; // 13c: 12px → 6px (внутренний блок карточки)
     @include ui-panel;
 }
 
@@ -241,7 +245,7 @@
 // === In-place expanded item view ===
 .itemExpanded {
     @include ui-panel;
-    padding: 12px;
+    padding: 6px; // 13c: 12px → 6px (внутренний блок карточки — разворот предмета)
     display: flex;
     flex-direction: column;
     gap: 8px;

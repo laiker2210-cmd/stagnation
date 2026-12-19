@@ -20,8 +20,8 @@ $color-danger-bg: rgba(255, 68, 68, 0.15);
 $color-danger-border: rgba(255, 68, 68, 0.4);
 
 // === ШРИФТЫ ===
-$font-primary: 'Roboto', sans-serif;
-$font-display: 'Creepster', cursive;
+$font-primary: "Roboto", sans-serif;
+$font-display: "Creepster", cursive;
 
 // === ТЕНИ И СВЕЧЕНИЯ ===
 $shadow-rust: 0 0 25px rgba(255, 69, 0, 0.7);
@@ -42,3 +42,7 @@ $z-content: 10;
 $z-footer: 20;
 $z-toplinks: 30;
 $z-modal: 100;
+// === Иконки предметов ===
+:root {
+    --icon-item-size: clamp(52px, 18vw, 71px);
+}

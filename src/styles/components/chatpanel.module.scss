@@ -1,0 +1,206 @@
+@use '../variables' as *;
+@use '../mixins' as *;
+
+// Живой чат станции — блок между .stationActions и footer (секция ._center_*).
+.chat {
+    width: 100%;
+    max-width: $max-width;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    flex-shrink: 0;
+}
+
+// Карточка: рамка как у блока изображения станции (ui-panel) + background как у .content (framed-panel).
+.card {
+    @include ui-panel;
+    background: rgba(15, 8, 4, 0.92);
+    border-radius: $border-radius-md;
+    box-sizing: border-box;
+}
+
+.selector {
+    display: flex;
+    gap: 8px;
+    justify-content: center;
+    flex-wrap: wrap;
+    padding: 8px 10px;
+}
+
+.chanBtn {
+    @include ui-panel;
+    padding: 6px 10px;
+    color: $color-text-dim;
+    cursor: pointer;
+    font-family: $font-primary;
+    font-size: 0.99rem;
+    transition: all 0.2s;
+    border: 1px solid rgba($color-frame, 0.5);
+    background: rgba($color-bg-alt, 0.85);
+
+    &:hover {
+        border-color: $color-rust;
+        color: $color-orange;
+    }
+
+    &.active {
+        border-color: $color-orange;
+        color: $color-orange;
+        background: rgba($color-rust, 0.15);
+    }
+}
+
+.messages {
+    min-height: 150px;
+    max-height: 26vh;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    padding: 10px 12px;
+    width: 100%;
+    box-sizing: border-box;
+}
+
+.msg {
+    display: flex;
+    gap: 6px;
+    align-items: baseline;
+    text-align: left;
+    font-size: 0.82rem;
+    line-height: 1.35;
+}
+
+.msgFrom {
+    font-family: $font-primary;
+    color: $color-orange;
+    white-space: nowrap;
+    flex-shrink: 0;
+}
+
+.msgText {
+    color: $color-text;
+    word-break: break-word;
+}
+
+.compose {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 10px;
+    width: 100%;
+    box-sizing: border-box;
+}
+
+.iconBtn {
+    @include ui-panel;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 6px;
+    color: $color-text-dim;
+    cursor: pointer;
+    border: 1px solid rgba($color-frame, 0.5);
+    background: rgba($color-bg-alt, 0.85);
+    transition: all 0.2s;
+    flex-shrink: 0;
+    width: 34px;
+    height: 34px;
+
+    &:hover {
+        border-color: $color-rust;
+        color: $color-orange;
+    }
+}
+
+.input {
+    @include input-base;
+    flex: 1;
+    min-width: 0;
+    padding: 7px 10px;
+    color: $color-text;
+    background: rgba($color-bg-alt, 0.9);
+    border: 1px solid rgba($color-frame, 0.6);
+    font-family: $font-primary;
+    font-size: 0.85rem;
+    box-sizing: border-box;
+
+    &:focus {
+        border-color: $color-rust;
+        outline: none;
+    }
+
+    &::placeholder {
+        color: $color-text-dim;
+    }
+}
+
+// Свернутый чат: видна только панель с кнопкой-глазом (развернуть обратно; пикер тоже скрыт).
+.collapsed {
+    .selector,
+    .messages,
+    .input,
+    .pager,
+    .picker {
+        display: none;
+    }
+}
+
+// Панель пагинации между окном вывода и рядом ввода — стиль канальных кнопок.
+.pager {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 8px 10px;
+    flex-wrap: wrap;
+}
+
+.pageCount {
+    font-family: $font-primary;
+    font-size: 0.8rem;
+    color: $color-text-dim;
+    white-space: nowrap;
+    padding: 4px 6px;
+}
+
+// Пикер смайлов — обычный блок в потоке под рядом ввода (не overlay), та же карточка.
+.picker {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(30px, 1fr));
+    gap: 6px;
+    padding: 10px 12px;
+    width: 100%;
+    box-sizing: border-box;
+    max-height: 40vh;
+    overflow-y: auto;
+}
+
+.emojiBtn {
+    @include ui-panel;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 6px;
+    color: $color-text;
+    cursor: pointer;
+    border: 1px solid rgba($color-frame, 0.5);
+    background: rgba($color-bg-alt, 0.85);
+    font-size: 1.25rem;
+    line-height: 1;
+    transition: all 0.2s;
+    border-radius: $border-radius-md;
+
+    &:hover {
+        border-color: $color-rust;
+        color: $color-orange;
+        background: rgba($color-rust, 0.12);
+    }
+}
+
+.chanBtn.disabled,
+.iconBtn.disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+    pointer-events: none;
+}

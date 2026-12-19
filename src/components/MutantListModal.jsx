@@ -3,9 +3,9 @@ import Modal from './Modal';
 import styles from '@/styles/components/mutantlist.module.scss';
 
 // Модальное окно: список мутантов на текущем секторе
-export default function MutantListModal({ mutants, onClose, onAttack }) {
+export default function MutantListModal({ mutants, onClose, onAttack, page = false }) {
     return (
-        <Modal onClose={onClose} contentClassName={styles.content}>
+        <Modal onClose={onClose} page={page} contentClassName={styles.content}>
             <h2 className={styles.title}>⚠ Мутанты на секторе</h2>
 
             <div className={styles.list}>

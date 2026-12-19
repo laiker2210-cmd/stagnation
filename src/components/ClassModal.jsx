@@ -15,7 +15,7 @@ function formatCooldown(ms) {
 
 // Классы (раздел 7): выбор класса с подтверждением и повышение уровня за ЖС.
 // Смена класса бесплатна, но доступна не чаще раза в 24 часа.
-export default function ClassModal({ onClose, onBack }) {
+export default function ClassModal({ onClose, onBack, page = false }) {
     const { state, update } = usePlayer();
     // Класс, выбранный в списке, но ещё не подтверждённый.
     const [pending, setPending] = useState(state.selectedClass);
@@ -56,7 +56,7 @@ export default function ClassModal({ onClose, onBack }) {
     };
 
     return (
-        <Modal onClose={onClose} onBack={onBack} contentClassName={`${styles.content} modal-standard`}>
+        <Modal onClose={onClose} onBack={onBack} page={page} contentClassName={`${styles.content} modal-standard`}>
             <h2 className={styles.title}>Класс</h2>
 
             <div className={styles.balance}>

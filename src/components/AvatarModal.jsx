@@ -4,9 +4,10 @@ import { usePlayer } from '@/store/playerStore';
 import Modal from './Modal';
 import Avatar from './Avatar';
 import styles from '@/styles/components/avatarmodal.module.scss';
+import panelStyles from '@/styles/components/pagepanel.module.scss';
 
 // Выбор аватара: загрузка своего изображения (3:4) или один из 20 базовых.
-export default function AvatarModal({ onClose, onBack }) {
+export default function AvatarModal({ onClose, onBack, page = false }) {
     const { state, update } = usePlayer();
     const fileRef = useRef(null);
 
@@ -20,7 +21,7 @@ export default function AvatarModal({ onClose, onBack }) {
     };
 
     return (
-        <Modal onClose={onClose} onBack={onBack} contentClassName={`${styles.content} modal-standard`}>
+        <Modal onClose={onClose} onBack={onBack} page={page} contentClassName={page ? `${panelStyles.pagePanel}` : `${styles.content} modal-standard`}>
             <h2 className={styles.title}>Аватар</h2>
 
             <div className={styles.current}>

@@ -1,37 +1,80 @@
 @use '../variables' as *;
 @use '../mixins' as *;
 
+// Нижнее меню (bottomnav) — fixed-панель по образцу UnsafeArea (итерация 3b).
+// Вне потока: position: fixed внизу вьюпорта, по центру, max-width 550px, высота 72px.
 .nav {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    margin: 0 auto;
+    max-width: 850px;
+    height: 72px;
+    background: rgba(22, 22, 22, 0.88);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border-top: 1px solid rgba(255, 152, 0, 0.25);
+    box-shadow: 0 -3px 12px rgba(0, 0, 0, 0.7);
+    z-index: 1000;
     display: flex;
-    justify-content: center;
-    gap: 6px;
-    padding: 8px 16px;
-    background: rgba($color-bg, 0.95);
-    border-top: 1px solid rgba($color-frame, 0.5);
-    flex-shrink: 0;
+    justify-content: space-around;
 }
 
+// Кнопка пункта: flex:1, иконка 22px + подпись 11px с ellipsis, min-width:0.
 .item {
     flex: 1;
-    max-width: 140px;
-    padding: 12px 8px;
-    @include ui-panel;
-    color: $color-text;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 2px;
+    color: #9a9a9a;
     cursor: pointer;
     font-family: $font-primary;
-    font-size: 0.95rem;
-    transition: all 0.2s;
+    font-size: 11px;
+    line-height: 1.2;
+    text-align: center;
+    text-decoration: none;
+    border: none;
+    background: transparent;
+    transition: color 0.2s, background 0.2s, transform 0.2s;
+    padding: 0 6px;
+
+    // Иконка 35px: размер для иконок NavLink (пустая/текстовая подгонка).
+    .icon {
+        width: 35px;
+        height: 35px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        transition: transform 0.2s;
+    }
+
+    // Подпись 11px с ellipsis.
+    .label {
+        font-size: 11px;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        max-width: 100%;
+    }
 
     &:hover {
-        border-color: $color-rust;
-        color: $color-orange;
-        background: rgba($color-rust, 0.1);
+        color: #ffb74d;
+        background: rgba(255, 152, 0, 0.08);
+
+        .icon {
+            transform: translateY(-2px);
+        }
+    }
+
+    &:active {
+        transform: scale(0.95);
     }
 
     &.active {
-        border-color: $color-rust;
-        color: $color-orange;
-        background: rgba($color-rust, 0.15);
-        box-shadow: $shadow-rust-soft;
+        color: #ffab00;
     }
 }

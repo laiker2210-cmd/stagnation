@@ -2,6 +2,12 @@
 @use '../mixins' as *;
 
 .topbar {
+    // 10a ♥: оверлей сердца (z $z-modal=100, modal.module.scss:9) не должен накрывать
+    // ♥ в шапке — topbar выше оверлея. Литерал 1000 = существующий z-index .nav
+    // (navpanel.module.scss:19), не новый токен. position:relative — чтобы z-index
+    // работал (измерено: был static/zIndex auto, topbar_h.mjs этого хода).
+    position: relative;
+    z-index: 1000;
     display: flex;
     align-items: center;
     gap: 10px;

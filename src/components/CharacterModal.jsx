@@ -6,6 +6,7 @@ import {
     MAX_PER_STAT,
 } from '@/data/characteristics';
 import { MAX_PURCHASED_POINTS } from '@/data/constants';
+import { formatMoney } from '@/utils/format';
 import { usePlayer } from '@/store/playerStore';
 import Modal from './Modal';
 import styles from '@/styles/components/character.module.scss';
@@ -16,7 +17,7 @@ function purchaseCost(purchased) {
 }
 
 // Характеристики персонажа (раздел 3): ручное распределение очков, применить/сбросить/купить.
-export default function CharacterModal({ onClose, onBack }) {
+export default function CharacterModal({ onClose, onBack, page = false }) {
     const { state, update } = usePlayer();
     const [stats, setStats] = useState(() => ({ ...state.appliedStats }));
     const [message, setMessage] = useState('');
@@ -68,11 +69,11 @@ export default function CharacterModal({ onClose, onBack }) {
             purchasedPoints: state.purchasedPoints + 1,
             blackRubles: state.blackRubles - cost,
         });
-        setMessage(`Очко куплено за ${cost.toLocaleString('ru-RU')} ₽`);
+        setMessage(`Очко куплено за ${formatMoney(cost)} ₽`);
     };
 
     return (
-        <Modal onClose={onClose} onBack={onBack} contentClassName={`${styles.content} modal-standard`}>
+        <Modal onClose={onClose} onBack={onBack} page={page} contentClassName={`${styles.content} modal-standard`}>
             <h2 className={styles.title}>Характеристики</h2>
             <div className={styles.counter}>
                 Свободные очки: <strong>{left}</strong> / {budget}
@@ -129,12 +130,12 @@ export default function CharacterModal({ onClose, onBack }) {
                 disabled={!canBuyMore || !canAfford}
             >
                 {canBuyMore
-                    ? `Купить очко — ${cost.toLocaleString('ru-RU')} ₽`
+                    ? `Купить очко — ${formatMoney(cost)} ₽`
                     : 'Куплено максимум (25)'}
             </button>
             {canBuyMore && !canAfford && (
                 <p className={styles.hint}>
-                    Недостаточно чёрных рублей (нужно {cost.toLocaleString('ru-RU')} ₽).
+                    Недостаточно чёрных рублей (нужно {formatMoney(cost)} ₽).
                 </p>
             )}
         </Modal>

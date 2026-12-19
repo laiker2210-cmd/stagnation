@@ -8,4 +8,10 @@
     background: rgba($color-bg, 0.9);
     backdrop-filter: blur(8px);
     border-top: 1px solid rgba($color-frame, 0.5);
+    max-width: 850px;
+    margin: 0 auto;
+    width: 100%;
+    box-sizing: border-box;
 }
+
+

@@ -2,13 +2,13 @@
 @use 'variables' as *;
 
 @mixin mobile {
-    @media (max-width: 480px) {
+    @media (max-width: 599px) {
         @content;
     }
 }
 
 @mixin tablet {
-    @media (min-width: 481px) and (max-width: 768px) {
+    @media (min-width: 600px) and (max-width: 768px) {
         @content;
     }
 }
@@ -95,9 +95,11 @@
 }
 
 // === РАМКА ФОРМЫ ===
+// 10b: рамка 2px (владелец: «3px framed-panel против 1px у карточек» — один токен везде:
+// панели страниц .pagePanel, окна модалок .content/.modalWindow включая ♥-окно 10a, login-frame).
 @mixin framed-panel {
     background: rgba(15, 8, 4, 0.92);
-    border: 3px solid $color-frame;
+    border: 1px solid $color-frame;
     border-radius: $border-radius-lg;
     box-shadow: $shadow-frame;
 }

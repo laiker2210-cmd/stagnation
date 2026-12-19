@@ -24,7 +24,7 @@
     @include btn-secondary;
     width: auto;
     margin: 0;
-    padding: 8px 16px;
+    padding: 6px; // 13c: 8px 16px → 6px (контрол выбора)
     font-size: 0.85rem;
 }
 
@@ -60,14 +60,24 @@
 
 .actions {
     display: flex;
-    flex-direction: column;
+    flex-direction: row;
+    flex-wrap: wrap;
     gap: 8px;
+    justify-content: flex-start;
 }
 
 .action {
     @include btn-secondary;
-    font-size: 1rem;
-    padding: 12px;
+    width: auto; // было 100% (btn-base) — компактный ряд, не стек на всю ширину
+    padding: 6px 12px; // единый токен мелких контролов (11): 6px / 32-36 / 1px / .8rem
+    font-size: 0.8rem;
+    height: 32px;
+    border: 1px solid rgba($color-frame, 0.6);
+    border-radius: $border-radius-md;
+
+    @include mobile {
+        height: 36px; // touch-цель mobile
+    }
 }
 
 .blockTitle {

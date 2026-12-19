@@ -1,27 +1,59 @@
 @use '../variables' as *;
 @use '../mixins' as *;
 
-// Каркас игрового экрана: фиксированная высота 100dvh без вертикального скролла.
+// Каркас игровых страниц (итерация 3b): flex-колонка height:100dvh без «потерянного» скролла
+// под fixed-меню. Порядок в колонке: TopBar → рабочая область (flex:1, overflow-y:auto,
+// padding-bottom 90px — компенсация перекрытия меню) → BottomPanel (только станция) →
+// чат-слот (пустой div-заглушка) → спейсер 72px (aria-hidden, чтобы BottomPanel/чат не
+// уезжали под меню). NavPanel — fixed-панель (bottomnav), вне потока, рендерится в NavPanel.jsx.
 .game {
     position: relative;
     z-index: $z-content;
-    min-height: 100dvh;
+    min-height: 100dvh; // 12b: фон заполняет вьюпорт на коротких, растёт с контентом на длинных; вложенный скролл .body не нужен (страничный скролл = документ, факт shot12: docScrollH>winH && bodyScrollH==bodyClientH)
     display: flex;
     flex-direction: column;
     background: radial-gradient(ellipse at 50% 30%, rgba($color-rust, 0.12), transparent 60%);
     overflow: hidden;
+
+    // 10a ♥: высота topbar для оверлея/окна модалки сердца (значения = факт замера
+    // topbar_h.mjs этого хода +1px против суб-пиксельной щели: desktop 57px, mobile 99px
+    // → 57/100). Объявлен на .game — общем предке .topbar/.body(оверлей+окно)/.nav:
+    // custom property наследуется только вниз, соседи-потомки видят её (topbar.module.scss
+    // сам значения не имеет — только z-index литерал 1000 из navpanel.module.scss:19).
+    --topbar-h: 57px;
+
+    @include mobile {
+        --topbar-h: 100px;
+    }
 }
 
+// Рабочая область: flex:1, скролл внутри, отступ снизу 90px — последняя строка видна ВЫШЕ меню.
 .body {
     flex: 1;
     min-height: 0;
     display: flex;
     flex-direction: column;
     align-items: center;
-    justify-content: center;
+    justify-content: flex-start;
     gap: 12px;
-    padding: 12px 16px;
-    overflow: hidden;
+    padding: 6px;
+    overflow-y: auto;
+    padding-bottom: 10px;
+}
+
+// Чат-слот — пустой div-заглушка под BottomPanel (наполняется позже).
+.chat-slot {
+    flex-shrink: 0;
+    height: 0;
+    width: 100%;
+}
+
+// Спейсер 72px после чат-слота (aria-hidden): чтобы BottomPanel/чат не уезжали под fixed-меню.
+.spacer72 {
+    flex-shrink: 0;
+    height: 72px;
+    width: 100%;
+    pointer-events: none;
 }
 
 .placeholder {

@@ -1,10 +1,11 @@
-@use '../variables' as *;
+﻿@use '../variables' as *;
 @use '../mixins' as *;
 
 .loginFrame {
     @include framed-panel;
     max-width: $max-width;
     margin: 0 auto;
+    margin-top: 20px; // 19g2: LoginFrame ниже на 20px
     padding: 20px;
     position: relative;
     z-index: $z-content;
@@ -40,7 +41,7 @@
     font-size: 0.9rem;
     background: none;
     border: none;
-    padding: 0;
+    
     cursor: pointer;
     font-family: inherit;
 
@@ -83,3 +84,42 @@
         font-weight: bold;
     }
 }
+// 19f-scope (не трогаю footer.module/другие страницы): ПК>480 футер login-страницы — голый текст без стилей; mobile base footer.module остаётся.
+.loginPage {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding-top: 18px; // 19f: вкладки не впритык к верху (сверка со скрином бэкапа /login невозможна — скрин бэкапа не снят; отступ 18 не впритык)
+  min-height: 100vh; // 19g3: страница минимум вьюпорт
+}
+.loginPage footer {
+  margin-top: auto; // 19g3: футер последним элементом к низу
+}
+
+@media (min-width: 600px){
+  .loginPage footer {
+    border: none;
+    background: none;
+    box-shadow: none;
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    margin-top: auto;
+  }
+}
+
+.loginQuote {
+  min-height: 72px; // 19h2: ровно 72px по команде владельца (не 36, не clamp)
+}
+
+
+
+
+
